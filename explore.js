@@ -114,7 +114,7 @@ function setupMap(){
     }
     try{
       map=L.map('map',{scrollWheelZoom:true}).setView(CTR,12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
       layer=typeof L.markerClusterGroup==='function'?L.markerClusterGroup({maxClusterRadius:45,showCoverageOnHover:false}):L.layerGroup();
       map.addLayer(layer);ov.classList.add('hid');addUMark();
       setTimeout(()=>{try{map.invalidateSize();}catch{}renderMap(filtered());},180);return true;
