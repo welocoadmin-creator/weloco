@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Nagpur Businesses &amp; Map — WeLoco</title>
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet + MarkerCluster (free CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: #141414;
+      --surface-2: #1C1C1C;
+      --border: #262626;
+      --blue: #2979FF;
+      --yellow: #FFD700;
+      --white: #FFFFFF;
+      --muted: #A3A3A3;
+      --green: #22C55E;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Poppins', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      padding: 2px;
+    }
+    .brand-name { font-size: 1.1rem; font-weight: 700; display: block; line-height: 1.1; }
+    .brand small { font-size: 0.68rem; color: var(--yellow); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .btn-yellow {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--yellow);
+      color: #0A0A0A;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+      flex: 1;
+    }
+
+    .top-intro {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .top-intro h1 { font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.2; }
+    .top-intro h1 span { color: var(--yellow); }
+    .top-intro p { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .result-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .controls-row {
+        grid-template-columns: 1.6fr 1fr 1fr auto;
+        align-items: center;
+      }
+    }
+    .input-ctrl, .select-ctrl {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .input-ctrl:focus, .select-ctrl:focus { border-color: var(--blue); }
+    .select-ctrl:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .near-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(41, 121, 255, 0.45);
+      background: rgba(41, 121, 255, 0.16);
+      color: #8AB4FF;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .near-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    .geo-msg {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: none;
+    }
+    .geo-msg.show { display: block; }
+    .geo-msg.err { color: #FCA5A5; }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .chips-scroll::-webkit-scrollbar { display: none; }
+    .chip {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--yellow);
+      color: #0A0A0A;
+      border-color: var(--yellow);
+    }
+
+    /* Mobile View Switcher */
+    .view-switcher {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .view-tab {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .view-tab.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--white);
+    }
+
+    /* Content Grid */
+    .content-layout { display: block; }
+    .cards-panel, .map-panel { display: none; }
+    .cards-panel.visible, .map-panel.visible { display: block; }
+
+    @media (min-width: 960px) {
+      .view-switcher { display: none; }
+      .content-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .cards-panel, .map-panel { display: block !important; }
+      .map-panel {
+        position: sticky;
+        top: 76px;
+        height: calc(100vh - 96px);
+        min-height: 500px;
+      }
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 600px) and (max-width: 959px) {
+      .cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover { border-color: #3B3B3B; }
+    .card-media {
+      position: relative;
+      height: 150px;
+      background: linear-gradient(135deg, #171717, #1E293B);
+      overflow: hidden;
+    }
+    .card-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-photo-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: rgba(255, 215, 0, 0.85);
+      background: radial-gradient(circle at top right, rgba(41, 121, 255, 0.25), rgba(10, 10, 10, 0.92));
+    }
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(10, 10, 10, 0.84);
+      border: 1px solid rgba(255, 215, 0, 0.45);
+      color: var(--yellow);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .dist-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(41, 121, 255, 0.92);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+    .card-sub { font-size: 0.8rem; color: #8AB4FF; font-weight: 500; }
+    .card-desc { font-size: 0.84rem; color: #D4D4D4; }
+    .card-loc { font-size: 0.8rem; color: var(--muted); }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .act-btn {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+    }
+    .act-btn.call { color: #FFFFFF; border-color: #3B3B3B; }
+    .act-btn.wa { color: #86EFAC; border-color: rgba(34, 197, 94, 0.35); background: rgba(34, 197, 94, 0.1); }
+    .act-btn.dir { color: #93C5FD; border-color: rgba(41, 121, 255, 0.4); background: rgba(41, 121, 255, 0.12); }
+    .act-btn.pin { color: var(--yellow); border-color: rgba(255, 215, 0, 0.35); background: rgba(255, 215, 0, 0.08); }
+
+    /* Empty / Loading / Error */
+    .state-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .state-box h3 { color: var(--white); margin-bottom: 6px; font-size: 1.05rem; }
+    .state-btn {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Map */
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      height: calc(100vh - 220px);
+      min-height: 430px;
+      position: relative;
+    }
+    #map { width: 100%; height: 100%; background: #0E0E0E; }
+    .weloco-pin {
+      width: 18px;
+      height: 18px;
+      background: var(--yellow);
+      border: 3px solid #0A0A0A;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.35);
+    }
+    .user-pin {
+      width: 16px;
+      height: 16px;
+      background: var(--blue);
+      border: 3px solid #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(41, 121, 255, 0.35);
+    }
+
+    /* Dark Leaflet Popup & Cluster Overrides */
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #141414;
+      color: #FFFFFF;
+      border: 1px solid #2C2C2C;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+    }
+    .leaflet-container a.leaflet-popup-close-button { color: #A3A3A3; }
+    .popup-box { min-width: 190px; font-family: 'Inter', sans-serif; }
+    .popup-box h4 { font-family: 'Poppins', sans-serif; font-size: 0.94rem; margin-bottom: 3px; color: #FFFFFF; }
+    .popup-meta { font-size: 0.76rem; color: #FFD700; margin-bottom: 4px; }
+    .popup-addr { font-size: 0.76rem; color: #B8B8B8; margin-bottom: 8px; }
+    .popup-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .popup-links a {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: rgba(41, 121, 255, 0.2);
+      border: 1px solid rgba(41, 121, 255, 0.45);
+      color: #93C5FD;
+    }
+    .marker-cluster-small, .marker-cluster-medium, .marker-cluster-large {
+      background-color: rgba(41, 121, 255, 0.35);
+    }
+    .marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div {
+      background-color: #2979FF;
+      color: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+    .leaflet-control-attribution {
+      background: rgba(10, 10, 10, 0.78) !important;
+      color: #A3A3A3 !important;
+      font-size: 10px !important;
+    }
+    .leaflet-control-attribution a { color: #93C5FD !important; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    footer a { color: var(--yellow); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco Logo" />
+        <div>
+          <span class="brand-name">WeLoco</span>
+          <small>Discover Together.</small>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="index.html" class="btn-ghost">Home</a>
+        <a href="register.html" class="btn-yellow">+ List Free</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="top-intro">
+      <div>
+        <h1>Explore <span>Nagpur</span> Businesses</h1>
+        <p>Verified local shops, cafes, clinics, and services — browse cards or explore on the dark map.</p>
+      </div>
+      <div class="result-meta">
+        <span class="status-dot"></span>
+        <span id="resultCount">Loading listings…</span>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and Filters">
+      <div class="controls-row">
+        <input type="search" id="searchInput" class="input-ctrl" placeholder="Search business name, service, or area…" autocomplete="off" />
+        <select id="localitySelect" class="select-ctrl" aria-label="Filter by Nagpur locality">
+          <option value="">All Nagpur Localities</option>
+        </select>
+        <select id="distanceSelect" class="select-ctrl" aria-label="Filter by distance" disabled>
+          <option value="">Any distance</option>
+          <option value="1">Within 1 km</option>
+          <option value="3">Within 3 km</option>
+          <option value="5">Within 5 km</option>
+          <option value="10">Within 10 km</option>
+          <option value="20">Within 20 km</option>
+        </select>
+        <button type="button" id="nearMeBtn" class="near-btn">📍 Near Me</button>
+      </div>
+      <div id="geoMsg" class="geo-msg"></div>
+      <div id="categoryChips" class="chips-scroll" aria-label="Categories"></div>
+    </section>
+
+    <div class="view-switcher" role="tablist">
+      <button type="button" id="tabCards" class="view-tab active" role="tab" aria-selected="true">🗂️ Listings</button>
+      <button type="button" id="tabMap" class="view-tab" role="tab" aria-selected="false">🗺️ Map View</button>
+    </div>
+
+    <div class="content-layout">
+      <section id="cardsPanel" class="cards-panel visible">
+        <div id="cardsContainer" class="cards-grid">
+          <div class="state-box">
+            <h3>Loading approved listings…</h3>
+            <p>Fetching live data from WeLoco Nagpur.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mapPanel" class="map-panel" aria-label="Interactive Nagpur Business Map">
+        <div id="map"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 WeLoco — Discover Together. Nagpur, Maharashtra.
+    &nbsp;•&nbsp; <a href="register.html">List Your Business Free</a>
+    &nbsp;•&nbsp; Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRuIIr2tpGvdOKteKNl4ActTu_fwYGzzresrFPdJzkHWSgUOTmdy00hIU8lcwtPjmGxF8fTgzIyktTZ/pub?gid=0&single=true&output=csv';
+    const NAGPUR_CENTER = [21.1458, 79.0882];
+
+    let allBusinesses = [];
+    let selectedCategory = 'All';
+    let userLocation = null; // { lat, lng } set only when user clicks "Near Me"
+    let userMarker = null;
+    let map = null;
+    let markersLayer = null;
+
+    const searchInput = document.getElementById('searchInput');
+    const localitySelect = document.getElementById('localitySelect');
+    const distanceSelect = document.getElementById('distanceSelect');
+    const nearMeBtn = document.getElementById('nearMeBtn');
+    const geoMsg = document.getElementById('geoMsg');
+    const categoryChips = document.getElementById('categoryChips');
+    const cardsContainer = document.getElementById('cardsContainer');
+    const resultCount = document.getElementById('resultCount');
+    const tabCards = document.getElementById('tabCards');
+    const tabMap = document.getElementById('tabMap');
+    const cardsPanel = document.getElementById('cardsPanel');
+    const mapPanel = document.getElementById('mapPanel');
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeHttpUrl(raw) {
+      const s = String(raw ?? '').trim();
+      if (!s) return '';
+      try {
+        const u = new URL(s);
+        return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
+      } catch {
+        return '';
+      }
+    }
+
+    function getPhoneLinks(raw) {
+      const digits = String(raw ?? '').replace(/\D/g, '');
+      if (digits.length === 10) {
+        return { tel: `tel:+91${digits}`, wa: `https://wa.me/91${digits}` };
+      }
+      if (digits.length === 11 && digits.startsWith('0')) {
+        const clean = digits.slice(1);
+        return { tel: `tel:+91${clean}`, wa: `https://wa.me/91${clean}` };
+      }
+      if (digits.length === 12 && digits.startsWith('91')) {
+        return { tel: `tel:+${digits}`, wa: `https://wa.me/${digits}` };
+      }
+      return digits.length >= 6 ? { tel: `tel:${digits}`, wa: '' } : { tel: '', wa: '' };
+    }
+
+    function getInitials(name) {
+      const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return 'WL';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = d => (d * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++
