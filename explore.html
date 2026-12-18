@@ -9,11 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet + MarkerCluster (free CDN) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
-
   <style>
     :root {
       --bg: #0A0A0A;
@@ -45,7 +40,7 @@
     header {
       position: sticky;
       top: 0;
-      z-index: 500;
+      z-index: 900;
       background: rgba(10, 10, 10, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -89,7 +84,7 @@
       white-space: nowrap;
     }
 
-    /* Main Container */
+    /* Main */
     main {
       max-width: 1320px;
       width: 100%;
@@ -127,7 +122,7 @@
       background: var(--green);
     }
 
-    /* Controls Bar */
+    /* Controls */
     .controls {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -172,7 +167,6 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease;
     }
     .near-btn.active {
       background: var(--blue);
@@ -180,11 +174,7 @@
       border-color: var(--blue);
     }
 
-    .geo-msg {
-      font-size: 0.78rem;
-      color: var(--muted);
-      display: none;
-    }
+    .geo-msg { font-size: 0.78rem; color: var(--muted); display: none; }
     .geo-msg.show { display: block; }
     .geo-msg.err { color: #FCA5A5; }
 
@@ -213,7 +203,7 @@
       border-color: var(--yellow);
     }
 
-    /* Mobile View Switcher */
+    /* Mobile Switcher */
     .view-switcher {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -236,7 +226,7 @@
       color: var(--white);
     }
 
-    /* Content Grid */
+    /* Layout */
     .content-layout { display: block; }
     .cards-panel, .map-panel { display: none; }
     .cards-panel.visible, .map-panel.visible { display: block; }
@@ -274,7 +264,6 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: border-color 0.15s ease;
     }
     .card:hover { border-color: #3B3B3B; }
     .card-media {
@@ -283,12 +272,7 @@
       background: linear-gradient(135deg, #171717, #1E293B);
       overflow: hidden;
     }
-    .card-photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .card-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-photo-placeholder {
       width: 100%;
       height: 100%;
@@ -355,7 +339,7 @@
     .act-btn.dir { color: #93C5FD; border-color: rgba(41, 121, 255, 0.4); background: rgba(41, 121, 255, 0.12); }
     .act-btn.pin { color: var(--yellow); border-color: rgba(255, 215, 0, 0.35); background: rgba(255, 215, 0, 0.08); }
 
-    /* Empty / Loading / Error */
+    /* States */
     .state-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -377,6 +361,14 @@
       font-weight: 600;
       cursor: pointer;
     }
+    .state-link {
+      display: inline-block;
+      margin-top: 10px;
+      margin-left: 10px;
+      font-size: 0.8rem;
+      color: var(--yellow);
+      text-decoration: underline;
+    }
 
     /* Map */
     .map-panel {
@@ -388,7 +380,23 @@
       min-height: 430px;
       position: relative;
     }
-    #map { width: 100%; height: 100%; background: #0E0E0E; }
+    #map { width: 100%; height: 100%; min-height: 430px; background: #0E0E0E; }
+    .map-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 450;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(14, 14, 14, 0.94);
+      color: var(--muted);
+    }
+    .map-overlay.hidden { display: none; }
+    .map-overlay h3 { color: var(--white); font-size: 1.02rem; margin-bottom: 6px; }
+
     .weloco-pin {
       width: 18px;
       height: 18px;
@@ -406,7 +414,6 @@
       box-shadow: 0 0 0 5px rgba(41, 121, 255, 0.35);
     }
 
-    /* Dark Leaflet Popup & Cluster Overrides */
     .leaflet-popup-content-wrapper, .leaflet-popup-tip {
       background: #141414;
       color: #FFFFFF;
@@ -520,6 +527,10 @@
 
       <section id="mapPanel" class="map-panel" aria-label="Interactive Nagpur Business Map">
         <div id="map"></div>
+        <div id="mapOverlay" class="map-overlay">
+          <h3>Tap to load dark Nagpur map</h3>
+          <p>Map loads when opened so listings stay fast on mobile data.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -530,18 +541,18 @@
     &nbsp;•&nbsp; Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>
   </footer>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRuIIr2tpGvdOKteKNl4ActTu_fwYGzzresrFPdJzkHWSgUOTmdy00hIU8lcwtPjmGxF8fTgzIyktTZ/pub?gid=0&single=true&output=csv';
     const NAGPUR_CENTER = [21.1458, 79.0882];
 
     let allBusinesses = [];
     let selectedCategory = 'All';
-    let userLocation = null; // { lat, lng } set only when user clicks "Near Me"
+    let userLocation = null;
     let userMarker = null;
     let map = null;
     let markersLayer = null;
+    let leafletPromise = null;
+    let mapInitPromise = null;
 
     const searchInput = document.getElementById('searchInput');
     const localitySelect = document.getElementById('localitySelect');
@@ -555,9 +566,14 @@
     const tabMap = document.getElementById('tabMap');
     const cardsPanel = document.getElementById('cardsPanel');
     const mapPanel = document.getElementById('mapPanel');
+    const mapOverlay = document.getElementById('mapOverlay');
+
+    function safeStr(value) {
+      return value === undefined || value === null ? '' : String(value);
+    }
 
     function escapeHtml(value) {
-      return String(value ?? '')
+      return safeStr(value)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -566,60 +582,48 @@
     }
 
     function safeHttpUrl(raw) {
-      const s = String(raw ?? '').trim();
+      const s = safeStr(raw).trim();
       if (!s) return '';
       try {
         const u = new URL(s);
         return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '';
-      } catch {
+      } catch (e) {
         return '';
       }
     }
 
     function getPhoneLinks(raw) {
-      const digits = String(raw ?? '').replace(/\D/g, '');
+      const digits = safeStr(raw).replace(/\D/g, '');
       if (digits.length === 10) {
-        return { tel: `tel:+91${digits}`, wa: `https://wa.me/91${digits}` };
+        return { tel: 'tel:+91' + digits, wa: 'https://wa.me/91' + digits };
       }
-      if (digits.length === 11 && digits.startsWith('0')) {
+      if (digits.length === 11 && digits.charAt(0) === '0') {
         const clean = digits.slice(1);
-        return { tel: `tel:+91${clean}`, wa: `https://wa.me/91${clean}` };
+        return { tel: 'tel:+91' + clean, wa: 'https://wa.me/91' + clean };
       }
-      if (digits.length === 12 && digits.startsWith('91')) {
-        return { tel: `tel:+${digits}`, wa: `https://wa.me/${digits}` };
+      if (digits.length === 12 && digits.indexOf('91') === 0) {
+        return { tel: 'tel:+' + digits, wa: 'https://wa.me/' + digits };
       }
-      return digits.length >= 6 ? { tel: `tel:${digits}`, wa: '' } : { tel: '', wa: '' };
+      return digits.length >= 6 ? { tel: 'tel:' + digits, wa: '' } : { tel: '', wa: '' };
     }
 
     function getInitials(name) {
-      const parts = String(name ?? '').trim().split(/\s+/).filter(Boolean);
+      const parts = safeStr(name).trim().split(/\s+/).filter(Boolean);
       if (parts.length === 0) return 'WL';
       if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
     function haversineKm(lat1, lng1, lat2, lng2) {
-      const toRad = d => (d * Math.PI) / 180;
+      const toRad = function(d) { return (d * Math.PI) / 180; };
       const R = 6371;
       const dLat = toRad(lat2 - lat1);
       const dLng = toRad(lng2 - lng1);
-      const a = Math.sin(dLat / 2) ** 2 +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLng / 2) * Math.sin(dLng / 2);
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, '');
-      const rows = [];
-      let row = [];
-      let field = '';
-      let inQuotes = false;
-
-      for (let i = 0; i < clean.length; i++) {
-        const ch = clean[i];
-        const next = clean[i + 1];
-
-        if (inQuotes) {
-          if (ch === '"' && next === '"') {
-            field += '"';
-            i++
+      const clean = safeStr(text).replace(/^
