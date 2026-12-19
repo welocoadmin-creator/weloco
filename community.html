@@ -40,6 +40,8 @@
       font-weight: 800;
       font-size: 1.2rem;
       letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
     }
     .brand span { color: var(--yellow); }
     .btn-post {
@@ -53,8 +55,37 @@
       border-radius: 999px;
       white-space: nowrap;
     }
+    /* WeLoco App Navigation Switcher */
+    .wl-nav-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 12px 16px 4px;
+      background: var(--bg);
+    }
+    .wl-nav {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .wl-nav a {
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 20px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    .wl-nav a.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
     .hero {
-      padding: 20px 16px 12px;
+      padding: 16px 16px 12px;
       max-width: 900px;
       margin: 0 auto;
     }
@@ -192,9 +223,16 @@
 </head>
 <body>
   <header>
-    <div class="brand">WeLoco<span>.</span> <small style="font-size:0.75rem;color:#A3A3A3;font-weight:500;">Community</small></div>
+    <a class="brand" href="index.html">WeLoco<span>.</span> <small style="font-size:0.75rem;color:#A3A3A3;font-weight:500;">Community</small></a>
     <a class="btn-post" href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener">+ Post a Plan</a>
   </header>
+
+  <div class="wl-nav-wrap">
+    <nav class="wl-nav">
+      <a href="index.html">Listings</a>
+      <a href="community.html" class="active">Community</a>
+    </nav>
+  </div>
 
   <section class="hero">
     <h1>Nagpur Plans & Meetups 🔥</h1>
