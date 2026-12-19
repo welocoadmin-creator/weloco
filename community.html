@@ -229,7 +229,6 @@
     let allPlans = [];
     let activeCategory = "All";
 
-    // Build category chips
     const chipsEl = document.getElementById("chipsContainer");
     CATEGORIES.forEach(cat => {
       const btn = document.createElement("button");
@@ -244,7 +243,6 @@
       chipsEl.appendChild(btn);
     });
 
-    // Simple CSV parser supporting quoted fields
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = "", inQuotes = false;
