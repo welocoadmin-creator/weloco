@@ -9,12 +9,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="explore.css?v=1"/>
+<style>
+/* WeLoco App Navigation Switcher & Bottom Bar */
+body{padding-bottom:76px}
+.wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 4px;background:#0A0A0A}
+.wl-nav{display:inline-flex;background:#141414;border:1px solid #262626;border-radius:999px;padding:4px;gap:4px}
+.wl-nav a{text-decoration:none;font-family:Poppins,sans-serif;font-size:.84rem;font-weight:600;color:#A3A3A3;padding:7px 20px;border-radius:999px;transition:all .2s ease}
+.wl-nav a.active{background:#2979FF;color:#fff}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:950;background:rgba(12,12,12,.96);backdrop-filter:blur(12px);border-top:1px solid #262626;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 10px}
+.bottom-nav a{text-decoration:none;color:#A3A3A3;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600}
+.bottom-nav a .ic{font-size:1.15rem;line-height:1.2}
+.bottom-nav a.active{color:#FFD700}
+</style>
 </head>
 <body>
 <header><div class="nw">
 <a href="index.html" class="br"><img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco"/><div><span class="bn">WeLoco</span><small>Discover Together.</small></div></a>
 <div class="na"><a href="index.html" class="bg">Home</a><a href="register.html" class="by">+ List Free</a></div>
 </div></header>
+
+<div class="wl-nav-wrap">
+  <nav class="wl-nav">
+    <a href="index.html" class="active">Listings</a>
+    <a href="community.html">Community</a>
+  </nav>
+</div>
+
 <main>
 <section class="ti"><div><h1>Explore <span>Nagpur</span> Businesses</h1><p>Verified local shops, cafes, clinics, and services — browse cards or explore on the dark map.</p></div><div class="rm"><span class="dot"></span><span id="cnt">Loading listings…</span></div></section>
 <section class="ctrl">
@@ -37,6 +57,14 @@
 </div>
 </main>
 <footer>© 2026 WeLoco — Discover Together. Nagpur, Maharashtra. • <a href="register.html">List Your Business Free</a> • Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></footer>
+
+<nav class="bottom-nav">
+  <a href="index.html"><span class="ic">🏠</span><span>Home</span></a>
+  <a href="explore.html" class="active"><span class="ic">🗺️</span><span>Map</span></a>
+  <a href="community.html"><span class="ic">🔥</span><span>Plans</span></a>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener"><span class="ic">➕</span><span>Post</span></a>
+</nav>
+
 <script src="explore.js?v=1"></script>
 </body>
 </html>
