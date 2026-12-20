@@ -20,7 +20,7 @@
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      padding-bottom: 80px;
+      padding-bottom: 92px;
     }
     header {
       position: sticky;
@@ -55,11 +55,10 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    /* WeLoco App Navigation Switcher */
     .wl-nav-wrap {
       display: flex;
       justify-content: center;
-      padding: 12px 16px 4px;
+      padding: 14px 16px 4px;
       background: var(--bg);
     }
     .wl-nav {
@@ -73,7 +72,7 @@
     .wl-nav a {
       text-decoration: none;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
       padding: 7px 20px;
@@ -190,10 +189,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .host { font-size: 0.82rem; color: var(--muted); }
     .host strong { color: var(--text); }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-share {
+      background: #202020;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
     .btn-join {
       background: #25D366;
       color: #0A0A0A;
@@ -219,6 +234,32 @@
       color: var(--text);
       margin-bottom: 6px;
     }
+    /* Sticky Bottom Nav Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: rgba(12, 12, 12, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+    }
+    .bottom-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .bottom-nav a .ic { font-size: 1.15rem; line-height: 1.2; }
+    .bottom-nav a.active { color: var(--yellow); }
   </style>
 </head>
 <body>
@@ -249,9 +290,17 @@
     <div class="empty"><h3>Loading plans...</h3><p>Thoda wait karo, Nagpur ke live plans aa rahe hain.</p></div>
   </main>
 
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span><span>Home</span></a>
+    <a href="explore.html"><span class="ic">🗺️</span><span>Map</span></a>
+    <a href="community.html" class="active"><span class="ic">🔥</span><span>Plans</span></a>
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener"><span class="ic">➕</span><span>Post</span></a>
+  </nav>
+
   <script>
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRuIIr2tpGvdOKteKNl4ActTu_fwYGzzresrFPdJzkHWSgUOTmdy00hIU8lcwtPjmGxF8fTgzIyktTZ/pub?gid=1658111747&single=true&output=csv";
     const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform";
+    const PAGE_URL = "https://welocoadmin-creator.github.io/weloco/community.html";
 
     const CATEGORIES = [
       "All",
@@ -315,6 +364,22 @@
       return digits;
     }
 
+    async function sharePlan(title, locality, datetime) {
+      const shareText = `🔥 Nagpur Plan on WeLoco!\n${title}\n📍 ${locality} | 🕒 ${datetime}\nJoin here: ${PAGE_URL}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: title, text: shareText, url: PAGE_URL });
+        } catch (e) {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(shareText);
+          alert("Plan link copy ho gaya! WhatsApp par share kar do.");
+        } catch (e) {
+          window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
+        }
+      }
+    }
+
     function renderPlans() {
       const feed = document.getElementById("feed");
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
@@ -335,7 +400,7 @@
         return;
       }
 
-      feed.innerHTML = filtered.map(p => {
+      feed.innerHTML = filtered.map((p, idx) => {
         const phone = cleanPhone(p.whatsapp);
         const msg = encodeURIComponent(`Hi ${p.name}, maine WeLoco Nagpur par tera "${p.title}" plan dekha. I'm in!`);
         const waLink = phone ? `https://wa.me/${phone}?text=${msg}` : FORM_URL;
@@ -351,10 +416,20 @@
             <p class="details">${escapeHTML(p.details)}</p>
             <div class="card-foot">
               <span class="host">by <strong>${escapeHTML(p.name || "Local")}</strong></span>
-              <a class="btn-join" href="${waLink}" target="_blank" rel="noopener">I'm In →</a>
+              <div class="actions">
+                <button class="btn-share" type="button" data-idx="${idx}">Share</button>
+                <a class="btn-join" href="${waLink}" target="_blank" rel="noopener">I'm In →</a>
+              </div>
             </div>
           </article>`;
       }).join("");
+
+      feed.querySelectorAll(".btn-share").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = filtered[Number(btn.dataset.idx)];
+          sharePlan(p.title, p.locality, p.datetime);
+        });
+      });
     }
 
     document.getElementById("searchInput").addEventListener("input", renderPlans);
