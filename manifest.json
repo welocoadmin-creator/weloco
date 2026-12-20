@@ -1,0 +1,23 @@
+{
+  "name": "WeLoco — Nagpur Local Discovery & Plans",
+  "short_name": "WeLoco",
+  "description": "Discover local Nagpur businesses, interactive dark map, and community plans & meetups.",
+  "start_url": "/weloco/index.html",
+  "scope": "/weloco/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
