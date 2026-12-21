@@ -4,10 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WeLoco Community — Nagpur Plans & Meetups</title>
-  <link rel="manifest" href="manifest.json"/>
-<meta name="theme-color" content="#0A0A0A"/>
-  <link rel="manifest" href="manifest.json"/>
-<meta name="theme-color" content="#0A0A0A"/>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0A0A0A" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -25,13 +23,14 @@
       color: var(--text);
       font-family: 'Inter', sans-serif;
       padding-bottom: 92px;
+      background-image: radial-gradient(circle at 80% 0%, rgba(41, 121, 255, 0.14), transparent 40%);
     }
     header {
       position: sticky;
       top: 0;
       z-index: 20;
       background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
       display: flex;
@@ -58,12 +57,12 @@
       padding: 9px 14px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(41, 121, 255, 0.35);
     }
     .wl-nav-wrap {
       display: flex;
       justify-content: center;
       padding: 14px 16px 4px;
-      background: var(--bg);
     }
     .wl-nav {
       display: inline-flex;
@@ -88,13 +87,38 @@
       color: #FFFFFF;
     }
     .hero {
-      padding: 16px 16px 12px;
+      padding: 16px 16px 10px;
       max-width: 900px;
       margin: 0 auto;
     }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      color: #4ADE80;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: #4ADE80;
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
     .hero h1 {
       font-family: 'Poppins', sans-serif;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       line-height: 1.2;
       margin-bottom: 6px;
     }
@@ -109,12 +133,12 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-size: 0.95rem;
       outline: none;
     }
-    #searchInput:focus { border-color: var(--blue); }
+    #searchInput:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.15); }
     .chips {
       display: flex;
       gap: 8px;
@@ -129,18 +153,27 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 500;
       white-space: nowrap;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .chip.active {
       background: var(--yellow);
       color: #0A0A0A;
       border-color: var(--yellow);
-      font-weight: 600;
+      font-weight: 700;
+    }
+    .chip.weekend {
+      border-color: rgba(255, 215, 0, 0.45);
+      color: var(--yellow);
+    }
+    .chip.weekend.active {
+      background: var(--yellow);
+      color: #0A0A0A;
     }
     .feed {
       max-width: 900px;
@@ -151,22 +184,41 @@
       gap: 14px;
     }
     .card {
-      background: var(--card);
+      background: linear-gradient(180deg, #171717 0%, #121212 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      border-color: rgba(41, 121, 255, 0.55);
+      transform: translateY(-2px);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
     .badge {
       display: inline-block;
-      align-self: flex-start;
       background: rgba(41, 121, 255, 0.16);
       color: #70A8FF;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tag-weekend {
+      background: rgba(255, 215, 0, 0.14);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
       border-radius: 999px;
     }
     .card h3 {
@@ -195,8 +247,26 @@
       align-items: center;
       gap: 8px;
     }
-    .host { font-size: 0.82rem; color: var(--muted); }
+    .host {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
     .host strong { color: var(--text); }
+    .verified-tick {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(41, 121, 255, 0.18);
+      color: #60A5FA;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
     .actions {
       display: flex;
       align-items: center;
@@ -238,7 +308,6 @@
       color: var(--text);
       margin-bottom: 6px;
     }
-    /* Sticky Bottom Nav Bar */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -280,6 +349,7 @@
   </div>
 
   <section class="hero">
+    <div class="live-pill"><span class="pulse-dot"></span> Live Nagpur Feed</div>
     <h1>Nagpur Plans & Meetups 🔥</h1>
     <p>Turf cricket, cafe hop, photowalks, ya roadtrips — koi bhi plan join karo ya apna post karo.</p>
   </section>
@@ -306,8 +376,12 @@
     const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform";
     const PAGE_URL = "https://welocoadmin-creator.github.io/weloco/community.html";
 
+    // Verified Hosts (Add exact host names here in lowercase)
+    const VERIFIED_HOSTS = ["sarang", "weloco", "admin"];
+
     const CATEGORIES = [
       "All",
+      "This Weekend",
       "Turf & Box Cricket", "Football & Badminton", "Run Club & Cycling",
       "Gym & Fitness Buddy", "Treks & Hiking", "Cafe Hop & Matcha",
       "Street Food Hunt", "House Party & Chill", "Board Games & Uno",
@@ -323,8 +397,8 @@
     const chipsEl = document.getElementById("chipsContainer");
     CATEGORIES.forEach(cat => {
       const btn = document.createElement("button");
-      btn.className = "chip" + (cat === "All" ? " active" : "");
-      btn.textContent = cat;
+      btn.className = "chip" + (cat === "All" ? " active" : "") + (cat === "This Weekend" ? " weekend" : "");
+      btn.textContent = cat === "This Weekend" ? "🔥 This Weekend" : cat;
       btn.onclick = () => {
         document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
         btn.classList.add("active");
@@ -368,6 +442,11 @@
       return digits;
     }
 
+    function isWeekendPlan(text) {
+      const t = (text || "").toLowerCase();
+      return t.includes("saturday") || t.includes("sunday") || t.includes("weekend") || t.includes("sat") || t.includes("sun");
+    }
+
     async function sharePlan(title, locality, datetime) {
       const shareText = `🔥 Nagpur Plan on WeLoco!\n${title}\n📍 ${locality} | 🕒 ${datetime}\nJoin here: ${PAGE_URL}`;
       if (navigator.share) {
@@ -389,7 +468,12 @@
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
 
       const filtered = allPlans.filter(p => {
-        const matchCat = activeCategory === "All" || p.category.toLowerCase() === activeCategory.toLowerCase();
+        let matchCat = true;
+        if (activeCategory === "This Weekend") {
+          matchCat = isWeekendPlan(p.title + " " + p.datetime + " " + p.details);
+        } else if (activeCategory !== "All") {
+          matchCat = p.category.toLowerCase() === activeCategory.toLowerCase();
+        }
         const matchQ = !q || `${p.title} ${p.locality} ${p.details} ${p.category} ${p.name}`.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
@@ -408,10 +492,15 @@
         const phone = cleanPhone(p.whatsapp);
         const msg = encodeURIComponent(`Hi ${p.name}, maine WeLoco Nagpur par tera "${p.title}" plan dekha. I'm in!`);
         const waLink = phone ? `https://wa.me/${phone}?text=${msg}` : FORM_URL;
+        const isVerified = VERIFIED_HOSTS.includes((p.name || "").toLowerCase().trim());
+        const weekendTag = isWeekendPlan(p.title + " " + p.datetime + " " + p.details);
 
         return `
           <article class="card">
-            <span class="badge">${escapeHTML(p.category || "Meetup")}</span>
+            <div class="card-top">
+              <span class="badge">${escapeHTML(p.category || "Meetup")}</span>
+              ${weekendTag ? '<span class="tag-weekend">Weekend</span>' : ''}
+            </div>
             <h3>${escapeHTML(p.title)}</h3>
             <div class="meta">
               <span>📍 ${escapeHTML(p.locality)}</span>
@@ -419,7 +508,10 @@
             </div>
             <p class="details">${escapeHTML(p.details)}</p>
             <div class="card-foot">
-              <span class="host">by <strong>${escapeHTML(p.name || "Local")}</strong></span>
+              <span class="host">
+                by <strong>${escapeHTML(p.name || "Local")}</strong>
+                ${isVerified ? '<span class="verified-tick">✓ Verified</span>' : ''}
+              </span>
               <div class="actions">
                 <button class="btn-share" type="button" data-idx="${idx}">Share</button>
                 <a class="btn-join" href="${waLink}" target="_blank" rel="noopener">I'm In →</a>
