@@ -105,7 +105,7 @@ function setupMap(){
   if(map){ov.classList.add('hid');setTimeout(()=>{try{map.invalidateSize();}catch{}renderMap(filtered());},120);return Promise.resolve(true);}
   if(mpInit)return mpInit;
   ov.classList.remove('hid');
-  ov.innerHTML='<h3>Loading dark Nagpur map…</h3><p>Connecting to map server.</p>';
+  ov.innerHTML='<h3>Loading Nagpur map…</h3><p>Connecting to map server.</p>';
   mpInit=(async()=>{
     if(!(await ensureL())){
       mpInit=null;
@@ -132,10 +132,10 @@ const dirUrl=b=>b.lat!==null
   :(b.link||(b.addr?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.name+', '+b.addr)}`:''));
 
 function filtered(){
-  const q=$('q').value.trim().toLowerCase(),lc=$('loc').value,mx=$('dist').value?parseFloat($('dist').value):null;
+  const q=$('q').value.trim().toLowerCase(),lc=$('loc').value.toLowerCase(),mx=$('dist').value?parseFloat($('dist').value):null;
   const list=all.map(b=>({...b,d:uPos&&b.lat!==null?km(uPos.lat,uPos.lng,b.lat,b.lng):null})).filter(b=>{
     if(cat!=='All'&&b.cat!==cat)return false;
-    if(lc&&b.loc!==lc)return false;
+    if(lc&&!`${b.loc} ${b.addr}`.toLowerCase().includes(lc))return false;
     if(mx!==null&&uPos&&(b.d===null||b.d>mx))return false;
     if(q&&!`${b.name} ${b.cat} ${b.sub} ${b.desc} ${b.addr} ${b.loc}`.toLowerCase().includes(q))return false;
     return true;
@@ -152,9 +152,14 @@ function fillFilters(){
     b.onclick=()=>{cat=c;$('chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render();};
     $('chips').appendChild(b);
   });
-  const pv=$('loc').value,ls=[...new Set(all.map(b=>b.loc).filter(Boolean))].sort();
-  $('loc').innerHTML='<option value="">All Nagpur Localities</option>'+ls.map(l=>`<option value="${esc(l)}">${esc(l)}</option>`).join('');
-  if(ls.includes(pv))$('loc').value=pv;
+  // Preserve all Nagpur localities from HTML dropdown, only append any new ones from CSV
+  const sel=$('loc'), existing=new Set([...sel.options].map(o=>o.value.toLowerCase()));
+  const extras=[...new Set(all.map(b=>b.loc).filter(Boolean))].filter(l=>!existing.has(l.toLowerCase())).sort();
+  if(extras.length){
+    const grp=document.createElement('optgroup');grp.label='More Localities';
+    extras.forEach(l=>{const o=document.createElement('option');o.value=l;o.textContent=l;grp.appendChild(o);});
+    sel.appendChild(grp);
+  }
 }
 
 function renderMap(list){
