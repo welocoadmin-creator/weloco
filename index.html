@@ -3,98 +3,245 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>WeLoco — Discover Together in Nagpur</title>
+<title>WeLoco. — Explore Nagpur. Meet the locals.</title>
 <link rel="manifest" href="manifest.json"/>
-<meta name="theme-color" content="#0A0A0A"/>
+<meta name="theme-color" content="#FFFDF7"/>
 <link rel="icon" type="image/png" href="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#0A0A0A;--s1:#141414;--s2:#1C1C1C;--bd:#262626;--bl:#2979FF;--yl:#FFD700;--wh:#fff;--mu:#A3A3A3;--r:16px}
+:root{
+  --bg:#FFFDF7;
+  --card:#FFFFFF;
+  --ink:#111111;
+  --yellow:#FFD43B;
+  --purple:#A78BFA;
+  --green:#69DB7C;
+  --pink:#FF6BB5;
+  --blue:#4DABF7;
+  --bd:2.5px solid #111111;
+  --sh:4px 4px 0px #111111;
+  --sh-sm:2.5px 2.5px 0px #111111;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);background-image:radial-gradient(circle at 85% 0%,rgba(41,121,255,.15),transparent 42%),radial-gradient(circle at 10% 25%,rgba(255,215,0,.06),transparent 38%);color:var(--wh);font-family:Inter,sans-serif;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3,.bn{font-family:Poppins,sans-serif}a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:900;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
-.nw{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.br{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.br img{width:38px;height:38px;border-radius:10px;background:#fff;padding:2px}
-.bn{font-size:1.12rem;font-weight:700;display:block;line-height:1.1}
-.br small{font-size:.7rem;color:var(--yl)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  padding-bottom:90px;
+  min-height:100vh;
+}
+h1,h2,h3,.bn{font-family:'Poppins',sans-serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:900;
+  background:var(--bg);
+  border-bottom:var(--bd);
+  padding:12px 16px;
+}
+.nw{
+  max-width:960px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.br-wrap{display:flex;align-items:center;gap:10px}
+.logo-box{
+  width:38px;height:38px;border-radius:10px;
+  border:var(--bd);box-shadow:var(--sh-sm);
+  background:#fff;padding:2px;object-fit:contain;
+}
+.bn{font-size:1.25rem;font-weight:900;letter-spacing:-.5px;display:block;line-height:1}
+.loc-tag{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:.7rem;font-weight:700;
+  background:#fff;border:1.5px solid var(--ink);
+  padding:1px 7px;border-radius:999px;margin-top:3px;
+}
 .na{display:flex;gap:8px;align-items:center}
-.bg,.by,.bb{padding:9px 14px;border-radius:10px;font-size:.84rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s ease}
-.bg:active,.by:active,.bb:active{transform:scale(.97)}
-.bg{background:var(--s2);border:1px solid var(--bd)}
-.by{background:var(--yl);color:#0A0A0A;font-weight:700;box-shadow:0 4px 16px rgba(255,215,0,.22)}
-.bb{background:var(--bl);color:#fff;box-shadow:0 4px 16px rgba(41,121,255,.35)}
-/* WeLoco App Navigation Switcher */
-.wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 4px}
-.wl-nav{display:inline-flex;background:var(--s1);border:1px solid var(--bd);border-radius:999px;padding:4px;gap:4px}
-.wl-nav a{font-family:Poppins,sans-serif;font-size:.84rem;font-weight:600;color:var(--mu);padding:7px 20px;border-radius:999px;transition:all .2s ease}
-.wl-nav a.active{background:var(--bl);color:#fff}
-main{max-width:1180px;width:100%;margin:0 auto;padding:14px 16px 40px;flex:1}
-.hero{background:radial-gradient(circle at top right,rgba(41,121,255,.26),rgba(20,20,20,.96) 58%),linear-gradient(145deg,rgba(255,215,0,.06),transparent 60%);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:30px 18px;text-align:center;margin-bottom:24px;box-shadow:0 12px 36px rgba(0,0,0,.35)}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.35);color:#4ADE80;font-size:.75rem;font-weight:600;margin-bottom:14px}
-.pulse-dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:pulse 1.6s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 6px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.hero h1{font-size:clamp(1.75rem,4.5vw,2.8rem);line-height:1.15;margin-bottom:10px}
-.hero h1 span{color:var(--yl)}
-.hero p{color:#D4D4D4;font-size:.94rem;max-width:600px;margin:0 auto 20px}
-.hcta{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.hcta a{padding:12px 18px;border-radius:12px;font-size:.9rem}
-.sttl{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sttl a{font-size:.82rem;color:#8AB4FF;font-family:Inter,sans-serif;font-weight:600}
-/* Locality Quick Filters */
-.loc-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
-.loc-row::-webkit-scrollbar{display:none}
-.lchip{background:var(--s1);border:1px solid var(--bd);color:#E5E5E5;padding:8px 14px;border-radius:999px;font-size:.82rem;font-weight:600;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;transition:all .15s ease}
-.lchip:hover,.lchip.all{border-color:var(--yl);color:var(--yl);background:rgba(255,215,0,.08)}
-/* Featured Spots Horizontal Carousel */
-.feat-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:26px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.btn-top{
+  background:var(--yellow);color:var(--ink);
+  border:var(--bd);box-shadow:var(--sh-sm);
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:.8rem;
+  padding:8px 13px;border-radius:12px;
+  white-space:nowrap;transition:transform .1s ease;
+}
+.btn-top:active{transform:translate(2px,2px);box-shadow:0 0 0 #111}
+
+/* Switcher */
+.wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 6px}
+.wl-nav{
+  display:inline-flex;background:#fff;
+  border:var(--bd);box-shadow:var(--sh-sm);
+  border-radius:999px;padding:4px;gap:4px;
+}
+.wl-nav a{
+  font-family:'Poppins',sans-serif;font-size:.82rem;font-weight:800;
+  color:#555;padding:6px 18px;border-radius:999px;
+}
+.wl-nav a.active{
+  background:var(--ink);color:#fff;
+}
+
+main{max-width:960px;margin:0 auto;padding:12px 16px 32px}
+
+/* Hero */
+.hero{margin-bottom:20px}
+.hero h1{
+  font-size:clamp(2rem,6vw,2.8rem);
+  font-weight:900;line-height:1.08;
+  letter-spacing:-1px;margin-bottom:14px;
+}
+.search-bar{
+  display:flex;gap:10px;align-items:center;
+}
+.search-link{
+  flex:1;display:flex;align-items:center;gap:8px;
+  background:#fff;border:var(--bd);box-shadow:var(--sh);
+  padding:12px 14px;border-radius:14px;
+  font-size:.92rem;font-weight:600;color:#555;
+}
+.plus-btn{
+  width:48px;height:48px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--yellow);border:var(--bd);box-shadow:var(--sh);
+  border-radius:14px;font-size:1.5rem;font-weight:900;
+}
+.plus-btn:active,.search-link:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #111}
+
+/* Pop Color Mood Chips */
+.mood-row{
+  display:flex;gap:9px;overflow-x:auto;
+  padding:6px 2px 12px;margin-bottom:18px;
+  scrollbar-width:none;
+}
+.mood-row::-webkit-scrollbar{display:none}
+.mchip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:8px 14px;border-radius:999px;
+  border:var(--bd);box-shadow:var(--sh-sm);
+  font-size:.82rem;font-weight:800;white-space:nowrap;
+  color:var(--ink);
+}
+.c-yellow{background:var(--yellow)}
+.c-purple{background:var(--purple)}
+.c-green{background:var(--green)}
+.c-pink{background:var(--pink)}
+.c-blue{background:var(--blue)}
+
+/* Section Title */
+.sttl{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.sttl h2{font-size:1.15rem;font-weight:900;letter-spacing:-.3px}
+.sttl a{
+  font-size:.78rem;font-weight:800;
+  background:#fff;border:2px solid var(--ink);
+  padding:4px 10px;border-radius:999px;
+  box-shadow:2px 2px 0 #111;
+}
+
+/* Folder-Style Featured Cards */
+.feat-row{
+  display:flex;gap:14px;overflow-x:auto;
+  padding:14px 4px 16px;margin-bottom:18px;
+  scrollbar-width:none;
+}
 .feat-row::-webkit-scrollbar{display:none}
-.fcard{min-width:265px;max-width:285px;scroll-snap-align:start;border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .15s ease}
-.fcard:hover{transform:translateY(-2px)}
-.f1{background:linear-gradient(135deg,#2a1400 0%,#141414 70%);border-color:rgba(255,215,0,.35)}
-.f2{background:linear-gradient(135deg,#0d2240 0%,#141414 70%);border-color:rgba(41,121,255,.4)}
-.f3{background:linear-gradient(135deg,#12291c 0%,#141414 70%);border-color:rgba(74,222,128,.35)}
-.fbadge{display:inline-block;align-self:flex-start;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
-.f1 .fbadge{background:rgba(255,215,0,.18);color:var(--yl)}
-.f2 .fbadge{background:rgba(41,121,255,.22);color:#70A8FF}
-.f3 .fbadge{background:rgba(74,222,128,.18);color:#4ADE80}
-.fcard h3{font-size:1.05rem;line-height:1.25;margin-bottom:4px}
-.fcard p{font-size:.82rem;color:#C4C4C4}
-.fcard .flink{font-size:.8rem;font-weight:700;color:var(--yl);display:inline-flex;align-items:center;gap:4px}
-.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:28px}
-@media(min-width:720px){.cgrid{grid-template-columns:repeat(4,1fr);gap:12px}}
-.cc{background:linear-gradient(180deg,#171717 0%,#121212 100%);border:1px solid var(--bd);border-radius:var(--r);padding:16px 14px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
-.cc:hover{border-color:var(--bl);transform:translateY(-2px)}
-.cc .em{font-size:1.45rem}.cc b{font-family:Poppins,sans-serif;font-size:.94rem}.cc span{font-size:.76rem;color:var(--mu)}
-.cta{background:linear-gradient(135deg,rgba(255,215,0,.12),rgba(20,20,20,.96));border:1px solid rgba(255,215,0,.35);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:12px}
-.cta h2{font-size:1.4rem;margin-bottom:8px}.cta p{color:#D4D4D4;font-size:.9rem;max-width:520px;margin:0 auto 18px}
-footer{border-top:1px solid var(--bd);padding:28px 16px 88px;background:#070707;color:var(--mu);font-size:.82rem}
-.fw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:20px}
-@media(min-width:720px){.fw{grid-template-columns:1.5fr 1fr 1fr}}
-footer h3{color:#fff;font-size:.95rem;margin-bottom:8px}
-footer ul{list-style:none;display:flex;flex-direction:column;gap:6px}
-footer a:hover{color:var(--yl)}
-.copy{max-width:1180px;margin:18px auto 0;padding-top:14px;border-top:1px solid var(--bd);font-size:.76rem;text-align:center}
-/* Sticky Bottom Nav Bar */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:950;background:rgba(12,12,12,.96);backdrop-filter:blur(12px);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 10px}
-.bottom-nav a{color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.7rem;font-weight:600}
+.fcard{
+  position:relative;min-width:270px;max-width:290px;
+  background:#fff;border:var(--bd);box-shadow:var(--sh);
+  border-radius:18px;padding:16px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.folder-tab{
+  position:absolute;top:-13px;left:16px;
+  border:var(--bd);border-bottom:none;
+  border-radius:10px 10px 0 0;
+  padding:2px 10px;font-size:.66rem;font-weight:900;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.fcard h3{font-size:1.05rem;font-weight:900;margin-top:4px}
+.fcard p{font-size:.82rem;font-weight:500;color:#444;line-height:1.4}
+.fcard .meta-ok{font-size:.74rem;font-weight:800;color:#15803D}
+.fbtn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border:var(--bd);box-shadow:var(--sh-sm);
+  border-radius:10px;padding:8px 12px;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:.8rem;
+  width:100%;
+}
+
+/* Nagpur Areas */
+.loc-row{
+  display:flex;gap:8px;overflow-x:auto;
+  padding:2px 2px 12px;margin-bottom:18px;
+  scrollbar-width:none;
+}
+.loc-row::-webkit-scrollbar{display:none}
+.lchip{
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:2px 2px 0 #111;
+  padding:7px 13px;border-radius:12px;
+  font-size:.8rem;font-weight:700;white-space:nowrap;
+}
+.lchip.all{background:var(--ink);color:#fff}
+
+/* Categories Grid */
+.cgrid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:26px;
+}
+@media(min-width:720px){.cgrid{grid-template-columns:repeat(4,1fr)}}
+.cc{
+  background:#fff;border:var(--bd);box-shadow:var(--sh-sm);
+  border-radius:16px;padding:14px;
+  display:flex;flex-direction:column;gap:4px;
+}
+.cc .em{font-size:1.4rem}
+.cc b{font-family:'Poppins',sans-serif;font-size:.9rem;font-weight:800}
+.cc span{font-size:.74rem;color:#555;font-weight:600}
+
+/* Footer */
+footer{
+  border-top:var(--bd);background:#fff;
+  padding:22px 16px 28px;text-align:center;
+  font-size:.8rem;font-weight:600;color:#444;
+}
+
+/* Sticky Bottom Nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:950;
+  background:#FFFDF7;border-top:var(--bd);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px 6px 10px;
+}
+.bottom-nav a{
+  color:#444;display:flex;flex-direction:column;
+  align-items:center;gap:2px;font-size:.72rem;font-weight:800;
+}
 .bottom-nav a .ic{font-size:1.15rem;line-height:1.2}
-.bottom-nav a.active{color:var(--yl)}
+.bottom-nav a.active{color:var(--ink)}
+.bottom-nav a.active .ic{
+  background:var(--yellow);border:2px solid var(--ink);
+  border-radius:10px;padding:1px 8px;
+}
 </style>
 </head>
 <body>
+
 <header>
   <div class="nw">
-    <a href="index.html" class="br">
-      <img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco Logo"/>
-      <div><span class="bn">WeLoco</span><small>Discover Together.</small></div>
+    <a href="index.html" class="br-wrap">
+      <img class="logo-box" src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco"/>
+      <div>
+        <span class="bn">WeLoco.</span>
+        <span class="loc-tag">📍 Nagpur</span>
+      </div>
     </a>
     <div class="na">
-      <a href="explore.html" class="bg">Explore Map</a>
-      <a href="register.html" class="by">+ List Free</a>
+      <a href="register.html" class="btn-top">+ List Free</a>
     </div>
   </div>
 </header>
@@ -108,13 +255,57 @@ footer a:hover{color:var(--yl)}
 
 <main>
   <section class="hero">
-    <span class="pill"><span class="pulse-dot"></span> Live in Nagpur, Maharashtra</span>
-    <h1>Discover Local <span>Nagpur</span> Businesses</h1>
-    <p>Find trusted cafes, clinics, salons, shops, and services near you — browse verified listings or explore on our interactive dark map.</p>
-    <div class="hcta">
-      <a href="explore.html" class="bb">🗺️ Explore Directory &amp; Map</a>
-      <a href="community.html" class="bg">🔥 Community Plans</a>
-      <a href="register.html" class="by">+ Register Your Business Free</a>
+    <h1>Explore Nagpur.<br/>Meet the locals.</h1>
+    <div class="search-bar">
+      <a href="explore.html" class="search-link">
+        <span>#</span> Search cafes, addas, meetups...
+      </a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener" class="plus-btn" title="Post a Plan">+</a>
+    </div>
+  </section>
+
+  <div class="mood-row">
+    <a href="explore.html" class="mchip c-yellow">☕ Chai &amp; Adda</a>
+    <a href="explore.html" class="mchip c-purple">🌙 Late Night</a>
+    <a href="explore.html" class="mchip c-green">💸 Budget Eats</a>
+    <a href="community.html" class="mchip c-pink">👯 Meetups</a>
+    <a href="explore.html" class="mchip c-blue">❤️ Date Spots</a>
+  </div>
+
+  <section>
+    <div class="sttl">
+      <h2>Nagpur Hotspots</h2>
+      <a href="explore.html">See Map →</a>
+    </div>
+    <div class="feat-row">
+      <article class="fcard">
+        <span class="folder-tab c-yellow">🔥 Trending</span>
+        <div>
+          <h3>The Fries &amp; Co.</h3>
+          <p>Loaded fries &amp; cloud kitchen favourite in Kharbi, East Nagpur.</p>
+          <span class="meta-ok">● Open Late till 2 AM</span>
+        </div>
+        <a href="explore.html" class="fbtn c-yellow">View on Map →</a>
+      </article>
+
+      <article class="fcard">
+        <span class="folder-tab c-pink">👯 Meetup</span>
+        <div>
+          <h3>Turf Cricket &amp; Plans</h3>
+          <p>Join weekend matches, photowalks &amp; chai addas with Nagpur locals.</p>
+          <span class="meta-ok" style="color:#1D4ED8">● Live Community Feed</span>
+        </div>
+        <a href="community.html" class="fbtn c-green">Join Plans →</a>
+      </article>
+
+      <article class="fcard">
+        <span class="folder-tab c-blue">✓ Free Slot</span>
+        <div>
+          <h3>Feature Your Shop</h3>
+          <p>Own a cafe, salon, or clinic in Nagpur? Get listed 100% free on WeLoco.</p>
+        </div>
+        <a href="register.html" class="fbtn c-blue">+ List Free</a>
+      </article>
     </div>
   </section>
 
@@ -124,7 +315,7 @@ footer a:hover{color:var(--yl)}
       <a href="explore.html">All Areas →</a>
     </div>
     <div class="loc-row">
-      <a href="explore.html" class="lchip all">📍 All Nagpur</a>
+      <a href="explore.html" class="lchip all">All Nagpur</a>
       <a href="explore.html" class="lchip">Dharampeth</a>
       <a href="explore.html" class="lchip">Sadar</a>
       <a href="explore.html" class="lchip">Sitabuldi</a>
@@ -135,43 +326,8 @@ footer a:hover{color:var(--yl)}
       <a href="explore.html" class="lchip">Ramdaspeth</a>
       <a href="explore.html" class="lchip">Civil Lines</a>
       <a href="explore.html" class="lchip">Pratap Nagar</a>
-      <a href="explore.html" class="lchip">Trimurti Nagar</a>
       <a href="explore.html" class="lchip">Besa</a>
       <a href="explore.html" class="lchip">Jaripatka</a>
-      <a href="explore.html" class="lchip">Mankapur</a>
-    </div>
-  </section>
-
-  <section>
-    <div class="sttl">
-      <h2>Featured in Nagpur</h2>
-      <a href="explore.html">See Map →</a>
-    </div>
-    <div class="feat-row">
-      <a href="explore.html" class="fcard f1">
-        <div>
-          <span class="fbadge">🔥 Spotlight</span>
-          <h3>The Fries &amp; Co.</h3>
-          <p>Loaded fries &amp; cloud kitchen favourite in Kharbi, East Nagpur. Open late till 2 AM.</p>
-        </div>
-        <span class="flink">View on Directory →</span>
-      </a>
-      <a href="community.html" class="fcard f2">
-        <div>
-          <span class="fbadge">🏏 This Weekend</span>
-          <h3>Turf &amp; Box Cricket</h3>
-          <p>Looking for players in Nandanvan &amp; East Nagpur? Join the squad or post your own match.</p>
-        </div>
-        <span class="flink" style="color:#70A8FF">Join Plans →</span>
-      </a>
-      <a href="register.html" class="fcard f3">
-        <div>
-          <span class="fbadge">✨ Free Slot</span>
-          <h3>Feature Your Business</h3>
-          <p>Own a cafe, salon, clinic or shop in Nagpur? Get listed free on WeLoco &amp; reach locals.</p>
-        </div>
-        <span class="flink" style="color:#4ADE80">List Free →</span>
-      </a>
     </div>
   </section>
 
@@ -181,50 +337,20 @@ footer a:hover{color:var(--yl)}
       <a href="explore.html">View All →</a>
     </div>
     <div class="cgrid">
-      <a href="explore.html" class="cc"><span class="em">☕</span><b>Cafes &amp; Food</b><span>Restaurants, bakeries &amp; snacks</span></a>
-      <a href="explore.html" class="cc"><span class="em">🛍️</span><b>Shopping</b><span>Clothing, electronics &amp; gifts</span></a>
-      <a href="explore.html" class="cc"><span class="em">🏥</span><b>Health &amp; Clinics</b><span>Doctors, dental &amp; pharmacy</span></a>
-      <a href="explore.html" class="cc"><span class="em">💇</span><b>Salons &amp; Fitness</b><span>Grooming, spa &amp; gyms</span></a>
-      <a href="explore.html" class="cc"><span class="em">🔧</span><b>Home Services</b><span>Repair, AC &amp; maintenance</span></a>
-      <a href="explore.html" class="cc"><span class="em">📚</span><b>Education</b><span>Coaching, classes &amp; skills</span></a>
-      <a href="explore.html" class="cc"><span class="em">🚗</span><b>Auto &amp; Travel</b><span>Garages, rentals &amp; tours</span></a>
-      <a href="explore.html" class="cc"><span class="em">💼</span><b>Local Services</b><span>Print, events &amp; offices</span></a>
+      <a href="explore.html" class="cc"><span class="em">☕</span><b>Cafes &amp; Food</b><span>Restaurants &amp; snacks</span></a>
+      <a href="explore.html" class="cc"><span class="em">🛍️</span><b>Shopping</b><span>Clothing &amp; gifts</span></a>
+      <a href="explore.html" class="cc"><span class="em">🏥</span><b>Health</b><span>Clinics &amp; pharmacy</span></a>
+      <a href="explore.html" class="cc"><span class="em">💇</span><b>Salons &amp; Gym</b><span>Grooming &amp; fitness</span></a>
+      <a href="explore.html" class="cc"><span class="em">🔧</span><b>Services</b><span>Repair &amp; home care</span></a>
+      <a href="explore.html" class="cc"><span class="em">📚</span><b>Education</b><span>Coaching &amp; skills</span></a>
+      <a href="explore.html" class="cc"><span class="em">🚗</span><b>Auto</b><span>Garages &amp; rentals</span></a>
+      <a href="explore.html" class="cc"><span class="em">💼</span><b>Local Pro</b><span>Print &amp; events</span></a>
     </div>
-  </section>
-
-  <section class="cta">
-    <h2>Own a Business in Nagpur?</h2>
-    <p>Get discovered by local customers on WeLoco. 100% Free registration, verified listing, direct Call, WhatsApp &amp; Map Directions.</p>
-    <a href="register.html" class="by">Register Your Business Free</a>
   </section>
 </main>
 
 <footer>
-  <div class="fw">
-    <div>
-      <h3>WeLoco — Discover Together.</h3>
-      <p>Nagpur's local business directory and interactive map. Built for real shops and nearby customers.</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="explore.html">Browse Directory</a></li>
-        <li><a href="explore.html">Explore Map</a></li>
-        <li><a href="community.html">Community Plans</a></li>
-        <li><a href="register.html">Register Your Business</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Legal &amp; Support</h3>
-      <ul>
-        <li><a href="privacy.html">Privacy Policy</a></li>
-        <li><a href="terms.html">Terms &amp; Conditions</a></li>
-        <li><a href="register.html">Submit / Update Listing</a></li>
-        <li><a href="explore.html">Nagpur Localities</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="copy">© 2026 WeLoco. Built for Nagpur, Maharashtra, India. Map data © OpenStreetMap contributors.</div>
+  © 2026 WeLoco. Built for Nagpur, Maharashtra. • <a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a>
 </footer>
 
 <nav class="bottom-nav">
@@ -233,5 +359,6 @@ footer a:hover{color:var(--yl)}
   <a href="community.html"><span class="ic">🔥</span><span>Plans</span></a>
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener"><span class="ic">➕</span><span>Post</span></a>
 </nav>
+
 </body>
 </html>
