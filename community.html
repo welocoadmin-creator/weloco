@@ -3,342 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WeLoco Community — Nagpur Plans & Meetups</title>
+  <title>WeLoco. — Upcoming Meetups & Plans in Nagpur</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0A0A0A" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#FFFDF7" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0A0A0A;
-      --card: #141414;
-      --border: #262626;
-      --blue: #2979FF;
-      --yellow: #FFD700;
-      --text: #FFFFFF;
-      --muted: #A3A3A3;
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --ink: #111111;
+      --yellow: #FFD43B;
+      --pink: #FF6BB5;
+      --blue: #4DABF7;
+      --green: #69DB7C;
+      --purple: #A78BFA;
+      --bd: 2.5px solid #111111;
+      --sh: 4px 4px 0px #111111;
+      --sh-sm: 2.5px 2.5px 0px #111111;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: 'Inter', sans-serif;
       padding-bottom: 92px;
-      background-image: radial-gradient(circle at 80% 0%, rgba(41, 121, 255, 0.14), transparent 40%);
+      min-height: 100vh;
     }
+    h1, h2, h3, .bn { font-family: 'Poppins', sans-serif; color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(10, 10, 10, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      position: sticky; top: 0; z-index: 20;
+      background: var(--bg);
+      border-bottom: var(--bd);
+      padding: 12px 16px;
     }
-    .brand {
-      font-family: 'Poppins', sans-serif;
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: -0.5px;
-      color: var(--text);
-      text-decoration: none;
+    .nw {
+      max-width: 960px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .brand span { color: var(--yellow); }
+    .br-wrap { display: flex; align-items: center; gap: 10px; }
+    .logo-box {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: var(--bd); box-shadow: var(--sh-sm);
+      background: #fff; padding: 2px; object-fit: contain;
+    }
+    .bn { font-size: 1.2rem; font-weight: 900; letter-spacing: -0.5px; display: block; line-height: 1; }
+    .sub-tag { font-size: 0.7rem; font-weight: 700; color: #555; }
     .btn-post {
-      background: var(--blue);
-      color: #fff;
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 9px 14px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(41, 121, 255, 0.35);
+      background: var(--yellow); color: var(--ink);
+      border: var(--bd); box-shadow: var(--sh-sm);
+      font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.8rem;
+      padding: 8px 13px; border-radius: 12px; white-space: nowrap;
     }
-    .wl-nav-wrap {
-      display: flex;
-      justify-content: center;
-      padding: 14px 16px 4px;
-    }
+    .btn-post:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111; }
+
+    .wl-nav-wrap { display: flex; justify-content: center; padding: 14px 16px 6px; }
     .wl-nav {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
+      display: inline-flex; background: #fff;
+      border: var(--bd); box-shadow: var(--sh-sm);
+      border-radius: 999px; padding: 4px; gap: 4px;
     }
     .wl-nav a {
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 7px 20px;
-      border-radius: 999px;
-      transition: all 0.2s ease;
+      font-family: 'Poppins', sans-serif; font-size: 0.82rem; font-weight: 800;
+      color: #555; padding: 6px 18px; border-radius: 999px;
     }
-    .wl-nav a.active {
-      background: var(--blue);
-      color: #FFFFFF;
-    }
-    .hero {
-      padding: 16px 16px 10px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(37, 211, 102, 0.12);
-      border: 1px solid rgba(37, 211, 102, 0.35);
-      color: #4ADE80;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      background: #4ADE80;
-      border-radius: 50%;
-      animation: pulse 1.6s infinite;
-    }
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      70% { box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
-    }
-    .hero h1 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.7rem;
-      line-height: 1.2;
-      margin-bottom: 6px;
-    }
-    .hero p { color: var(--muted); font-size: 0.92rem; }
-    .search-wrap {
-      padding: 10px 16px 6px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
+    .wl-nav a.active { background: var(--ink); color: #fff; }
+
+    .hero { max-width: 900px; margin: 0 auto; padding: 14px 16px 8px; }
+    .hero h1 { font-size: clamp(1.85rem, 5vw, 2.5rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.8px; margin-bottom: 6px; }
+    .hero p { font-size: 0.9rem; font-weight: 600; color: #444; }
+
+    .search-wrap { max-width: 900px; margin: 0 auto; padding: 10px 16px 6px; }
     #searchInput {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      outline: none;
+      width: 100%; background: #fff; border: var(--bd); box-shadow: var(--sh-sm);
+      color: var(--ink); padding: 11px 14px; border-radius: 14px;
+      font-size: 0.92rem; font-weight: 600; outline: none;
     }
-    #searchInput:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(41, 121, 255, 0.15); }
+
     .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 12px 16px;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 12px 16px 16px; max-width: 900px; margin: 0 auto;
       scrollbar-width: none;
     }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      background: #fff; border: 2px solid var(--ink); box-shadow: 2px 2px 0 #111;
+      color: var(--ink); padding: 7px 13px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 800; white-space: nowrap; cursor: pointer;
     }
-    .chip.active {
-      background: var(--yellow);
-      color: #0A0A0A;
-      border-color: var(--yellow);
-      font-weight: 700;
-    }
-    .chip.weekend {
-      border-color: rgba(255, 215, 0, 0.45);
-      color: var(--yellow);
-    }
-    .chip.weekend.active {
-      background: var(--yellow);
-      color: #0A0A0A;
-    }
+    .chip.active { background: var(--ink); color: #fff; }
+    .chip.weekend { background: var(--yellow); }
+    .chip.weekend.active { background: var(--ink); color: var(--yellow); }
+
+    /* Folder-Style Meetup Feed */
     .feed {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 6px 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      max-width: 900px; margin: 0 auto; padding: 12px 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px 16px;
     }
     .card {
-      background: linear-gradient(180deg, #171717 0%, #121212 100%);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      background: #fff; border: var(--bd); box-shadow: var(--sh);
+      border-radius: 18px; padding: 18px 16px 14px;
+      display: flex; flex-direction: column; gap: 8px;
     }
-    .card:hover {
-      border-color: rgba(41, 121, 255, 0.55);
-      transform: translateY(-2px);
+    .folder-tab {
+      position: absolute; top: -15px; left: 16px;
+      border: var(--bd); border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 3px 12px; font-size: 0.68rem; font-weight: 900;
+      text-transform: uppercase; letter-spacing: 0.3px;
+      color: var(--ink);
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(41, 121, 255, 0.16);
-      color: #70A8FF;
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .tag-weekend {
-      background: rgba(255, 215, 0, 0.14);
-      color: var(--yellow);
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-    .card h3 {
-      font-family: 'Poppins', sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.3;
-    }
+    .tab-0 { background: var(--yellow); }
+    .tab-1 { background: var(--pink); }
+    .tab-2 { background: var(--blue); }
+    .tab-3 { background: var(--green); }
+    .tab-4 { background: var(--purple); }
+
+    .card h3 { font-size: 1.05rem; font-weight: 900; line-height: 1.25; margin-top: 2px; }
     .meta {
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      font-size: 0.82rem; font-weight: 700; color: #444;
+      display: flex; flex-direction: column; gap: 3px;
     }
-    .details {
-      font-size: 0.9rem;
-      color: #E5E5E5;
-      line-height: 1.45;
+    .details { font-size: 0.86rem; font-weight: 500; color: #222; line-height: 1.4; }
+    .host-row {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.78rem; font-weight: 700; color: #555;
+      margin-top: 2px;
     }
-    .card-foot {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .host {
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-    .host strong { color: var(--text); }
+    .host-row strong { color: var(--ink); }
     .verified-tick {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: rgba(41, 121, 255, 0.18);
-      color: #60A5FA;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 999px;
+      background: var(--blue); color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-size: 0.66rem; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px;
     }
     .actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn-share {
-      background: #202020;
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-family: 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.8rem;
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
+      margin-top: auto; padding-top: 10px;
+      border-top: 2px dashed #E5E5E5;
+      display: flex; gap: 8px;
     }
     .btn-join {
-      background: #25D366;
-      color: #0A0A0A;
-      text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 14px;
-      border-radius: 10px;
-      white-space: nowrap;
+      flex: 1; text-align: center;
+      background: var(--green); color: var(--ink);
+      border: var(--bd); box-shadow: var(--sh-sm);
+      font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.82rem;
+      padding: 9px 12px; border-radius: 10px;
     }
+    .btn-share {
+      background: #fff; color: var(--ink);
+      border: var(--bd); box-shadow: var(--sh-sm);
+      font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 0.8rem;
+      padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    }
+    .btn-join:active, .btn-share:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111; }
+
     .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px dashed var(--border);
-      border-radius: 16px;
+      grid-column: 1 / -1; text-align: center;
+      padding: 40px 20px; background: #fff;
+      border: var(--bd); box-shadow: var(--sh); border-radius: 18px;
     }
-    .empty h3 {
-      font-family: 'Poppins', sans-serif;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
+    .empty h3 { margin-bottom: 6px; font-weight: 900; }
+    .empty p { font-size: 0.88rem; color: #555; font-weight: 600; margin-bottom: 14px; }
+
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 950;
-      background: rgba(12, 12, 12, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 950;
+      background: #FFFDF7; border-top: var(--bd);
+      display: grid; grid-template-columns: repeat(4, 1fr);
       padding: 8px 6px 10px;
     }
     .bottom-nav a {
-      text-decoration: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 0.7rem;
-      font-weight: 600;
+      color: #444; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 0.72rem; font-weight: 800;
     }
     .bottom-nav a .ic { font-size: 1.15rem; line-height: 1.2; }
-    .bottom-nav a.active { color: var(--yellow); }
+    .bottom-nav a.active { color: var(--ink); }
+    .bottom-nav a.active .ic {
+      background: var(--yellow); border: 2px solid var(--ink);
+      border-radius: 10px; padding: 1px 8px;
+    }
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html">WeLoco<span>.</span> <small style="font-size:0.75rem;color:#A3A3A3;font-weight:500;">Community</small></a>
-    <a class="btn-post" href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener">+ Post a Plan</a>
+    <div class="nw">
+      <a class="br-wrap" href="index.html">
+        <img class="logo-box" src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco"/>
+        <div>
+          <span class="bn">WeLoco.</span>
+          <span class="sub-tag">Meetups &amp; Addas</span>
+        </div>
+      </a>
+      <a class="btn-post" href="https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform" target="_blank" rel="noopener">+ Post Plan</a>
+    </div>
   </header>
 
   <div class="wl-nav-wrap">
@@ -349,19 +209,18 @@
   </div>
 
   <section class="hero">
-    <div class="live-pill"><span class="pulse-dot"></span> Live Nagpur Feed</div>
-    <h1>Nagpur Plans & Meetups 🔥</h1>
-    <p>Turf cricket, cafe hop, photowalks, ya roadtrips — koi bhi plan join karo ya apna post karo.</p>
+    <h1>Upcoming<br/>Meetups 🔥</h1>
+    <p>Nagpur plans, turf cricket, chai addas &amp; photowalks — join or host your own.</p>
   </section>
 
   <div class="search-wrap">
-    <input id="searchInput" type="text" placeholder="Search plans, area (e.g. Kharbi, Dharampeth)..." />
+    <input id="searchInput" type="text" placeholder="# Search plans, area (e.g. Kharbi, Dharampeth)..." />
   </div>
 
   <div class="chips" id="chipsContainer"></div>
 
   <main class="feed" id="feed">
-    <div class="empty"><h3>Loading plans...</h3><p>Thoda wait karo, Nagpur ke live plans aa rahe hain.</p></div>
+    <div class="empty"><h3>Loading plans...</h3><p>Fetching Nagpur's live meetups.</p></div>
   </main>
 
   <nav class="bottom-nav">
@@ -375,13 +234,10 @@
     const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRuIIr2tpGvdOKteKNl4ActTu_fwYGzzresrFPdJzkHWSgUOTmdy00hIU8lcwtPjmGxF8fTgzIyktTZ/pub?gid=1658111747&single=true&output=csv";
     const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe6oW7xK_O47gkndyM99Q7NAvTbGwvyZmAOG8Rcua9gvMsNxg/viewform";
     const PAGE_URL = "https://welocoadmin-creator.github.io/weloco/community.html";
-
-    // Verified Hosts (Add exact host names here in lowercase)
     const VERIFIED_HOSTS = ["sarang", "weloco", "admin"];
 
     const CATEGORIES = [
-      "All",
-      "This Weekend",
+      "All", "This Weekend",
       "Turf & Box Cricket", "Football & Badminton", "Run Club & Cycling",
       "Gym & Fitness Buddy", "Treks & Hiking", "Cafe Hop & Matcha",
       "Street Food Hunt", "House Party & Chill", "Board Games & Uno",
@@ -450,13 +306,11 @@
     async function sharePlan(title, locality, datetime) {
       const shareText = `🔥 Nagpur Plan on WeLoco!\n${title}\n📍 ${locality} | 🕒 ${datetime}\nJoin here: ${PAGE_URL}`;
       if (navigator.share) {
-        try {
-          await navigator.share({ title: title, text: shareText, url: PAGE_URL });
-        } catch (e) {}
+        try { await navigator.share({ title, text: shareText, url: PAGE_URL }); } catch (e) {}
       } else {
         try {
           await navigator.clipboard.writeText(shareText);
-          alert("Plan link copy ho gaya! WhatsApp par share kar do.");
+          alert("Plan link copied! Share it on WhatsApp.");
         } catch (e) {
           window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank");
         }
@@ -481,8 +335,8 @@
       if (!filtered.length) {
         feed.innerHTML = `
           <div class="empty">
-            <h3>Abhi koi plan nahi hai 👀</h3>
-            <p style="margin-bottom:14px;">Pehla plan tu hi post kar aur Nagpur gang ko bula!</p>
+            <h3>No plans here yet 👀</h3>
+            <p>Be the first to post a plan &amp; invite Nagpur locals!</p>
             <a class="btn-post" href="${FORM_URL}" target="_blank" rel="noopener">+ Post a Plan</a>
           </div>`;
         return;
@@ -493,29 +347,24 @@
         const msg = encodeURIComponent(`Hi ${p.name}, maine WeLoco Nagpur par tera "${p.title}" plan dekha. I'm in!`);
         const waLink = phone ? `https://wa.me/${phone}?text=${msg}` : FORM_URL;
         const isVerified = VERIFIED_HOSTS.includes((p.name || "").toLowerCase().trim());
-        const weekendTag = isWeekendPlan(p.title + " " + p.datetime + " " + p.details);
+        const tabClass = "tab-" + (idx % 5);
 
         return `
           <article class="card">
-            <div class="card-top">
-              <span class="badge">${escapeHTML(p.category || "Meetup")}</span>
-              ${weekendTag ? '<span class="tag-weekend">Weekend</span>' : ''}
-            </div>
+            <span class="folder-tab ${tabClass}">${escapeHTML(p.category || "Meetup")}</span>
             <h3>${escapeHTML(p.title)}</h3>
             <div class="meta">
               <span>📍 ${escapeHTML(p.locality)}</span>
               <span>🕒 ${escapeHTML(p.datetime)}</span>
             </div>
             <p class="details">${escapeHTML(p.details)}</p>
-            <div class="card-foot">
-              <span class="host">
-                by <strong>${escapeHTML(p.name || "Local")}</strong>
-                ${isVerified ? '<span class="verified-tick">✓ Verified</span>' : ''}
-              </span>
-              <div class="actions">
-                <button class="btn-share" type="button" data-idx="${idx}">Share</button>
-                <a class="btn-join" href="${waLink}" target="_blank" rel="noopener">I'm In →</a>
-              </div>
+            <div class="host-row">
+              by <strong>${escapeHTML(p.name || "Local")}</strong>
+              ${isVerified ? '<span class="verified-tick">✓ Verified</span>' : ''}
+            </div>
+            <div class="actions">
+              <a class="btn-join" href="${waLink}" target="_blank" rel="noopener">Join WhatsApp</a>
+              <button class="btn-share" type="button" data-idx="${idx}">Share ↗</button>
             </div>
           </article>`;
       }).join("");
@@ -552,8 +401,8 @@
       } catch (err) {
         document.getElementById("feed").innerHTML = `
           <div class="empty">
-            <h3>Plans load nahi ho paaye</h3>
-            <p>Thodi der baad refresh karke try karo.</p>
+            <h3>Couldn't load plans</h3>
+            <p>Please refresh in a moment.</p>
           </div>`;
       }
     }
