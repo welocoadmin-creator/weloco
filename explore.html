@@ -3,28 +3,163 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Explore Nagpur Businesses &amp; Map — WeLoco</title>
+<title>WeLoco. — Explore Nagpur Businesses &amp; Map</title>
+<link rel="manifest" href="manifest.json"/>
+<meta name="theme-color" content="#FFFDF7"/>
 <link rel="icon" type="image/png" href="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="explore.css?v=1"/>
 <style>
-/* WeLoco App Navigation Switcher & Bottom Bar */
-body{padding-bottom:76px}
-.wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 4px;background:#0A0A0A}
-.wl-nav{display:inline-flex;background:#141414;border:1px solid #262626;border-radius:999px;padding:4px;gap:4px}
-.wl-nav a{text-decoration:none;font-family:Poppins,sans-serif;font-size:.84rem;font-weight:600;color:#A3A3A3;padding:7px 20px;border-radius:999px;transition:all .2s ease}
-.wl-nav a.active{background:#2979FF;color:#fff}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:950;background:rgba(12,12,12,.96);backdrop-filter:blur(12px);border-top:1px solid #262626;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px 10px}
-.bottom-nav a{text-decoration:none;color:#A3A3A3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.7rem;font-weight:600}
+/* WeLoco Neo-Brutalist Light Pop-Color Override */
+:root{
+  --nb-bg:#FFFDF7;
+  --nb-ink:#111111;
+  --nb-yellow:#FFD43B;
+  --nb-green:#69DB7C;
+  --nb-pink:#FF6BB5;
+  --nb-blue:#4DABF7;
+  --nb-bd:2.5px solid #111111;
+  --nb-sh:4px 4px 0px #111111;
+  --nb-sh-sm:2.5px 2.5px 0px #111111;
+}
+body{
+  background:var(--nb-bg)!important;
+  color:var(--nb-ink)!important;
+  font-family:'Inter',sans-serif!important;
+  padding-bottom:90px!important;
+}
+h1,h2,h3,.bn{font-family:'Poppins',sans-serif!important;color:var(--nb-ink)!important}
+
+/* Header */
+header{
+  background:var(--nb-bg)!important;
+  border-bottom:var(--nb-bd)!important;
+  backdrop-filter:none!important;
+}
+.br img{
+  border:var(--nb-bd)!important;
+  box-shadow:var(--nb-sh-sm)!important;
+  border-radius:10px!important;
+}
+.br small{color:#555!important;font-weight:700!important}
+.bg{
+  background:#fff!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh-sm)!important;
+  border-radius:12px!important;font-weight:800!important;
+}
+.by{
+  background:var(--nb-yellow)!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh-sm)!important;
+  border-radius:12px!important;font-weight:800!important;
+}
+
+/* Top Switcher */
+.wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 6px;background:var(--nb-bg)}
+.wl-nav{
+  display:inline-flex;background:#fff;
+  border:var(--nb-bd);box-shadow:var(--nb-sh-sm);
+  border-radius:999px;padding:4px;gap:4px;
+}
+.wl-nav a{
+  text-decoration:none;font-family:'Poppins',sans-serif;
+  font-size:.82rem;font-weight:800;color:#555;
+  padding:6px 18px;border-radius:999px;
+}
+.wl-nav a.active{background:var(--nb-ink);color:#fff}
+
+/* Title & Count Pill */
+.ti h1 span{
+  background:var(--nb-yellow);
+  padding:0 6px;border-radius:6px;
+}
+.ti p{color:#444!important;font-weight:600!important}
+.rm{
+  background:#fff!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh-sm)!important;
+  font-weight:800!important;
+}
+
+/* Controls & Inputs */
+.ctrl{
+  background:#fff!important;
+  border:var(--nb-bd)!important;
+  box-shadow:var(--nb-sh)!important;
+  border-radius:18px!important;
+}
+.ic{
+  background:#FFFDF7!important;
+  color:var(--nb-ink)!important;
+  border:2px solid var(--nb-ink)!important;
+  border-radius:12px!important;
+  font-weight:600!important;
+}
+.nb{
+  background:var(--nb-blue)!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh-sm)!important;
+  font-weight:800!important;border-radius:12px!important;
+}
+.chip{
+  background:#fff!important;color:var(--nb-ink)!important;
+  border:2px solid var(--nb-ink)!important;box-shadow:2px 2px 0 #111!important;
+  font-weight:800!important;
+}
+.chip.on,.chip.active{
+  background:var(--nb-yellow)!important;color:var(--nb-ink)!important;
+}
+
+/* View Switcher (Listings / Map View) */
+.tab{
+  background:#fff!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh-sm)!important;
+  font-weight:800!important;border-radius:12px!important;
+}
+.tab.on{
+  background:var(--nb-ink)!important;color:#fff!important;
+}
+
+/* Cards & Map Box */
+.card,.sbox{
+  background:#fff!important;color:var(--nb-ink)!important;
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh)!important;
+  border-radius:18px!important;
+}
+.card p,.sbox p{color:#444!important}
+.mp{
+  border:var(--nb-bd)!important;box-shadow:var(--nb-sh)!important;
+  border-radius:18px!important;
+}
+
+footer{
+  background:#fff!important;color:#444!important;
+  border-top:var(--nb-bd)!important;font-weight:600!important;
+}
+footer a{color:var(--nb-ink)!important;font-weight:800!important}
+
+/* Sticky Bottom Nav Bar (bn-ic avoids explore.css .ic clash) */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:950;
+  background:#FFFDF7;border-top:var(--nb-bd);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:8px 6px 10px;
+}
+.bottom-nav a{
+  text-decoration:none;color:#444;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;font-size:.72rem;font-weight:800;
+}
 .bottom-nav a .bn-ic{font-size:1.15rem;line-height:1.2}
-.bottom-nav a.active{color:#FFD700}
+.bottom-nav a.active{color:var(--nb-ink)}
+.bottom-nav a.active .bn-ic{
+  background:var(--nb-yellow);border:2px solid var(--nb-ink);
+  border-radius:10px;padding:1px 8px;
+}
 </style>
 </head>
 <body>
 <header><div class="nw">
-<a href="index.html" class="br"><img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco"/><div><span class="bn">WeLoco</span><small>Discover Together.</small></div></a>
+<a href="index.html" class="br"><img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco"/><div><span class="bn">WeLoco.</span><small>📍 Nagpur</small></div></a>
 <div class="na"><a href="index.html" class="bg">Home</a><a href="register.html" class="by">+ List Free</a></div>
 </div></header>
 
@@ -36,11 +171,95 @@ body{padding-bottom:76px}
 </div>
 
 <main>
-<section class="ti"><div><h1>Explore <span>Nagpur</span> Businesses</h1><p>Verified local shops, cafes, clinics, and services — browse cards or explore on the dark map.</p></div><div class="rm"><span class="dot"></span><span id="cnt">Loading listings…</span></div></section>
+<section class="ti"><div><h1>Explore <span>Nagpur</span> Businesses</h1><p>Verified local shops, cafes, clinics, and services — browse cards or explore on the map.</p></div><div class="rm"><span class="dot"></span><span id="cnt">Loading listings…</span></div></section>
 <section class="ctrl">
 <div class="crow">
-<input type="search" id="q" class="ic" placeholder="Search business name, service, or area…" autocomplete="off"/>
-<select id="loc" class="ic" aria-label="Locality"><option value="">All Nagpur Localities</option></select>
+<input type="search" id="q" class="ic" placeholder="# Search business name, service, or area…" autocomplete="off"/>
+<select id="loc" class="ic" aria-label="Locality">
+  <option value="">All Nagpur Localities</option>
+  <optgroup label="Central Nagpur">
+    <option value="Sitabuldi">Sitabuldi</option>
+    <option value="Dharampeth">Dharampeth</option>
+    <option value="Ramdaspeth">Ramdaspeth</option>
+    <option value="Dhantoli">Dhantoli</option>
+    <option value="Civil Lines">Civil Lines</option>
+    <option value="Sadar">Sadar</option>
+    <option value="Shankar Nagar">Shankar Nagar</option>
+    <option value="Gokulpeth">Gokulpeth</option>
+    <option value="Bajaj Nagar">Bajaj Nagar</option>
+    <option value="Laxmi Nagar">Laxmi Nagar</option>
+    <option value="Abhyankar Nagar">Abhyankar Nagar</option>
+    <option value="Mate Square">Mate Square</option>
+    <option value="Ambazari">Ambazari</option>
+    <option value="Congress Nagar">Congress Nagar</option>
+    <option value="Mahal">Mahal</option>
+    <option value="Gandhibagh">Gandhibagh</option>
+    <option value="Itwari">Itwari</option>
+    <option value="Mominpura">Mominpura</option>
+    <option value="Gaddi Godam">Gaddi Godam</option>
+    <option value="Cotton Market">Cotton Market</option>
+  </optgroup>
+  <optgroup label="East Nagpur">
+    <option value="Nandanvan">Nandanvan</option>
+    <option value="Kharbi">Kharbi</option>
+    <option value="Wardhaman Nagar">Wardhaman Nagar</option>
+    <option value="Lakadganj">Lakadganj</option>
+    <option value="Sakkardara">Sakkardara</option>
+    <option value="Reshimbagh">Reshimbagh</option>
+    <option value="Dighori">Dighori</option>
+    <option value="Hudkeshwar">Hudkeshwar</option>
+    <option value="Manewada">Manewada</option>
+    <option value="Ayodhya Nagar">Ayodhya Nagar</option>
+    <option value="Pardi">Pardi</option>
+    <option value="Kalamna">Kalamna</option>
+    <option value="Bhavani Nagar">Bhavani Nagar</option>
+    <option value="Deshpande Layout">Deshpande Layout</option>
+    <option value="Mhalgi Nagar">Mhalgi Nagar</option>
+    <option value="Hasanbagh">Hasanbagh</option>
+    <option value="Tajbagh">Tajbagh</option>
+  </optgroup>
+  <optgroup label="South &amp; South-West Nagpur">
+    <option value="Manish Nagar">Manish Nagar</option>
+    <option value="Besa">Besa</option>
+    <option value="Beltarodi">Beltarodi</option>
+    <option value="Somalwada">Somalwada</option>
+    <option value="Narendra Nagar">Narendra Nagar</option>
+    <option value="Pratap Nagar">Pratap Nagar</option>
+    <option value="Trimurti Nagar">Trimurti Nagar</option>
+    <option value="Khamla">Khamla</option>
+    <option value="Deendayal Nagar">Deendayal Nagar</option>
+    <option value="Jaitala">Jaitala</option>
+    <option value="Bhamti">Bhamti</option>
+    <option value="Sonegaon">Sonegaon</option>
+    <option value="Wardha Road">Wardha Road / Airport</option>
+    <option value="MIHAN">MIHAN</option>
+    <option value="Ajni">Ajni</option>
+    <option value="Chinchbhavan">Chinchbhavan</option>
+    <option value="Hingna">Hingna</option>
+    <option value="Lokmanya Nagar">Lokmanya Nagar</option>
+    <option value="Wanadongri">Wanadongri</option>
+  </optgroup>
+  <optgroup label="North &amp; West Nagpur">
+    <option value="Koradi">Koradi</option>
+    <option value="Jaripatka">Jaripatka</option>
+    <option value="Indora">Indora</option>
+    <option value="Mankapur">Mankapur</option>
+    <option value="Gittikhadan">Gittikhadan</option>
+    <option value="Friends Colony">Friends Colony</option>
+    <option value="Katol Road">Katol Road</option>
+    <option value="Byramji Town">Byramji Town</option>
+    <option value="Gorewada">Gorewada</option>
+    <option value="Seminary Hills">Seminary Hills</option>
+    <option value="Kamptee">Kamptee</option>
+    <option value="Nara">Nara</option>
+    <option value="Zingabai Takli">Zingabai Takli</option>
+    <option value="Vaishali Nagar">Vaishali Nagar</option>
+    <option value="Dabha">Dabha</option>
+    <option value="Wadi">Wadi</option>
+    <option value="Futala">Futala</option>
+    <option value="Telangkhedi">Telangkhedi</option>
+  </optgroup>
+</select>
 <select id="dist" class="ic" aria-label="Distance" disabled><option value="">Any distance</option><option value="1">Within 1 km</option><option value="3">Within 3 km</option><option value="5">Within 5 km</option><option value="10">Within 10 km</option><option value="20">Within 20 km</option></select>
 <button type="button" id="near" class="nb">📍 Near Me</button>
 </div>
@@ -53,10 +272,10 @@ body{padding-bottom:76px}
 </div>
 <div class="lay">
 <section id="cp" class="cp on"><div id="cards" class="grid"><div class="sbox"><h3>Loading approved listings…</h3><p>Fetching live data from WeLoco Nagpur.</p></div></div></section>
-<section id="mp" class="mp"><div id="map"></div><div id="ov" class="ov"><h3>Tap to load dark Nagpur map</h3><p>Map loads when opened so listings stay fast on mobile data.</p></div></section>
+<section id="mp" class="mp"><div id="map"></div><div id="ov" class="ov"><h3>Tap to load Nagpur map</h3><p>Map loads when opened so listings stay fast on mobile data.</p></div></section>
 </div>
 </main>
-<footer>© 2026 WeLoco — Discover Together. Nagpur, Maharashtra. • <a href="register.html">List Your Business Free</a> • Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></footer>
+<footer>© 2026 WeLoco. — Nagpur, Maharashtra. • <a href="register.html">List Your Business Free</a> • Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></footer>
 
 <nav class="bottom-nav">
   <a href="index.html"><span class="bn-ic">🏠</span><span>Home</span></a>
