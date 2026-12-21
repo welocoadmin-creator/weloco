@@ -59,7 +59,7 @@ header{
 .wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 6px;background:var(--nb-bg)}
 .wl-nav{
   display:inline-flex;background:#fff;
-  border:var(--nb-bd);box-shadow:var(--nb-sh-sm);
+  border:var(--nb-bd);box-shadow:var(--sh-sm, var(--nb-sh-sm));
   border-radius:999px;padding:4px;gap:4px;
 }
 .wl-nav a{
@@ -130,6 +130,16 @@ header{
   border:var(--nb-bd)!important;box-shadow:var(--nb-sh)!important;
   border-radius:18px!important;
 }
+
+/* Action Buttons (Call, WhatsApp, Directions, Map) */
+.ab{
+  background:#fff!important;color:#111!important;
+  border:2px solid #111!important;box-shadow:2px 2px 0 #111!important;
+  border-radius:10px!important;font-weight:800!important;
+}
+.ab.wa{background:#69DB7C!important;color:#111!important}
+.ab.dir{background:#4DABF7!important;color:#111!important}
+.ab.pin{background:#FFD43B!important;color:#111!important}
 
 footer{
   background:#fff!important;color:#444!important;
