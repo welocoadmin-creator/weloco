@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeLoco. — Post a Plan / Meetup in Nagpur</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFDF7" />
+  <link rel="icon" type="image/png" href="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --card: #FFFFFF;
+      --ink: #111111;
+      --yellow: #FFD43B;
+      --green: #69DB7C;
+      --blue: #4DABF7;
+      --pink: #FF6BB5;
+      --bd: 2.5px solid #111111;
+      --sh: 4px 4px 0px #111111;
+      --sh-sm: 2.5px 2.5px 0px #111111;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      padding-bottom: 94px;
+      min-height: 100vh;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Poppins', sans-serif; color: var(--ink); }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: var(--bd);
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: var(--bd);
+      box-shadow: var(--sh-sm);
+      background: #FFFFFF;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .brand-name { font-size: 1.2rem; font-weight: 900; display: block; line-height: 1; letter-spacing: -0.5px; }
+    .brand small {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-top: 3px;
+    }
+    .back-btn {
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      border: var(--bd);
+      box-shadow: var(--sh-sm);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .back-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 #111; }
+
+    /* Container */
+    .container { max-width: 680px; margin: 0 auto; padding: 22px 16px 32px; }
+    .page-head { text-align: center; margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--pink);
+      border: var(--bd);
+      box-shadow: var(--sh-sm);
+      font-size: 0.74rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .page-head h1 {
+      font-size: clamp(1.7rem, 5vw, 2.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+    }
+    .page-head h1 span {
+      background: var(--yellow);
+      padding: 0 8px;
+      border-radius: 8px;
+    }
+    .page-head p {
+      color: #444;
+      font-size: 0.9rem;
+      font-weight: 600;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Custom Neo-Brutalist Form Card */
+    .form-card {
+      position: relative;
+      background: #FFFFFF;
+      border: var(--bd);
+      box-shadow: var(--sh);
+      border-radius: 20px;
+      padding: 26px 18px 22px;
+    }
+    .folder-tab {
+      position: absolute;
+      top: -15px;
+      left: 20px;
+      background: var(--pink);
+      border: var(--bd);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      padding: 3px 12px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+    .field label .req { color: #DC2626; }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      outline: none;
+      transition: box-shadow 0.12s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      background: #FFFFFF;
+      box-shadow: 3px 3px 0px #111111;
+    }
+    .field textarea { min-height: 90px; resize: vertical; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 560px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Submit Button */
+    .btn-submit {
+      width: 100%;
+      background: var(--green);
+      color: var(--ink);
+      border: var(--bd);
+      box-shadow: var(--sh);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      margin-top: 6px;
+    }
+    .btn-submit:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #111111;
+    }
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #555;
+      margin-top: 12px;
+    }
+
+    /* Success State */
+    .success-card {
+      display: none;
+      text-align: center;
+      background: #FFFFFF;
+      border: var(--bd);
+      box-shadow: var(--sh);
+      border-radius: 20px;
+      padding: 36px 20px;
+    }
+    .success-card.show { display: block; }
+    .success-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      background: var(--pink);
+      border: var(--bd);
+      box-shadow: var(--sh-sm);
+      border-radius: 50%;
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+    .success-card h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+    .success-card p { font-size: 0.92rem; font-weight: 600; color: #444; margin-bottom: 20px; }
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .sbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: var(--bd);
+      box-shadow: var(--sh-sm);
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .sbtn-yellow { background: var(--yellow); }
+    .sbtn-white { background: #fff; }
+
+    /* Sticky Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: #FFFDF7;
+      border-top: var(--bd);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
+    }
+    .bottom-nav a {
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .bottom-nav a .ic { font-size: 1.15rem; line-height: 1.2; }
+    .bottom-nav a.active { color: var(--ink); }
+    .bottom-nav a.active .ic {
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 1px 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="https://res.cloudinary.com/h3ykf5cl/image/upload/v1797565230/1797564952095.png" alt="WeLoco Logo" />
+        <div>
+          <span class="brand-name">WeLoco.</span>
+          <small>📍 Nagpur</small>
+        </div>
+      </a>
+      <a href="community.html" class="back-btn">← Meetups</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <span class="badge">👯 Community Plan • Nagpur</span>
+      <h1>Post a <span>Plan</span></h1>
+      <p>Turf cricket, chai adda, photowalk, ya house party — apna plan post kar aur Nagpur locals ko invite kar!</p>
+    </div>
+
+    <div class="form-card" id="formCard">
+      <span class="folder-tab">🔥 New Meetup</span>
+      <form id="planForm">
+        <div class="field">
+          <label for="cat">Category <span class="req">*</span></label>
+          <select id="cat" required>
+            <option value="">Select category...</option>
+            <option value="Turf & Box Cricket">Turf &amp; Box Cricket</option>
+            <option value="Football & Badminton">Football &amp; Badminton</option>
+            <option value="Run Club & Cycling">Run Club &amp; Cycling</option>
+            <option value="Gym & Fitness Buddy">Gym &amp; Fitness Buddy</option>
+            <option value="Treks & Hiking">Treks &amp; Hiking</option>
+            <option value="Cafe Hop & Matcha">Cafe Hop &amp; Matcha</option>
+            <option value="Street Food Hunt">Street Food Hunt</option>
+            <option value="House Party & Chill">House Party &amp; Chill</option>
+            <option value="Board Games & Uno">Board Games &amp; Uno</option>
+            <option value="New in Nagpur">New in Nagpur</option>
+            <option value="Photowalk & Reels">Photowalk &amp; Reels</option>
+            <option value="Movies & FDFS">Movies &amp; FDFS</option>
+            <option value="Concerts & Stand-up">Concerts &amp; Stand-up</option>
+            <option value="Rides & Roadtrips">Rides &amp; Roadtrips</option>
+            <option value="Thrift & Sneakerheads">Thrift &amp; Sneakerheads</option>
+            <option value="BGMI / Valorant Squad">BGMI / Valorant Squad</option>
+            <option value="Study & Co-work">Study &amp; Co-work</option>
+            <option value="Startups & Freelance">Startups &amp; Freelance</option>
+            <option value="Flatmates & PGs">Flatmates &amp; PGs</option>
+            <option value="Local Ask & Jugaad">Local Ask &amp; Jugaad</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="title">Plan Title <span class="req">*</span></label>
+          <input id="title" type="text" required placeholder="e.g., Sunday Evening Turf Cricket" />
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="locality">Area / Locality in Nagpur <span class="req">*</span></label>
+            <input id="locality" type="text" required placeholder="e.g., Nandanvan / Dharampeth" />
+          </div>
+          <div class="field">
+            <label for="datetime">Date &amp; Time <span class="req">*</span></label>
+            <input id="datetime" type="text" required placeholder="e.g., Sun 27 Dec, 6 PM" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="details">Meetup Details / Exact Spot <span class="req">*</span></label>
+          <textarea id="details" required placeholder="e.g., Need 4 players, ₹150 split. Near Futala Lake gate..."></textarea>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Your Name <span class="req">*</span></label>
+            <input id="name" type="text" required placeholder="e.g., Sarang" />
+          </div>
+          <div class="field">
+            <label for="whatsapp">WhatsApp Number <span class="req">*</span></label>
+            <input id="whatsapp" type="tel" required placeholder="e.g., 9876543210" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">Post Plan Live 🔥</button>
+        <p class="note">No login required • Reviewed quickly before appearing on the feed.</p>
+      </form>
+    </div>
+
+    <div class="success-card" id="successCard">
+      <div class="success-icon">🔥</div>
+      <h2>Plan Posted! 🎉</h2>
+      <p>Awesome! Tera plan submit ho gaya hai. Quick review ke baad WeLoco Community feed par live dikh jayega.</p>
+      <div class="success-actions">
+        <a href="community.html" class="sbtn sbtn-yellow">👯 View Meetups</a>
+        <a href="index.html" class="sbtn sbtn-white">← Back Home</a>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html"><span class="ic">🏠</span><span>Home</span></a>
+    <a href="explore.html"><span class="ic">🗺️</span><span>Map</span></a>
+    <a href="community.html"><span class="ic">🔥</span><span>Plans</span></a>
+    <a href="post-plan.html" class="active"><span class="ic">➕</span><span>Post</span></a>
+  </nav>
+
+  <script>
+    const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScNDf4lHAy6N33TKvyt5jERLrNgT5fygsEdpSYqcaKSUj4J8w/formResponse";
+
+    document.getElementById("planForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "Posting... ⏳";
+
+      const data = new FormData();
+      data.append("entry.1321393363", document.getElementById("cat").value);
+      data.append("entry.398237803", document.getElementById("title").value.trim());
+      data.append("entry.1030844778", document.getElementById("locality").value.trim());
+      data.append("entry.193627840", document.getElementById("datetime").value.trim());
+      data.append("entry.1015076777", document.getElementById("details").value.trim());
+      data.append("entry.163766773", document.getElementById("name").value.trim());
+      data.append("entry.1279250006", document.getElementById("whatsapp").value.trim());
+
+      try {
+        await fetch(FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          body: data
+        });
+      } catch (err) {
+        // Google Forms opaque response handled cleanly
+      }
+
+      document.getElementById("formCard").style.display = "none";
+      document.getElementById("successCard").classList.add("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
