@@ -457,8 +457,8 @@
   </nav>
 
   <script>
-    const FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSdbN6SdeuPUxej4zjdAbOddTuFEX0XlcPLZMPH6jYG5q441Tw/formResponse";
-    const CONSENT_TEXT = "I confirm that I am authorized to submit this business information and grant WeLoco permission to display the submitted business details and photographs on its public discovery platform. I understand that I can request corrections or removal.";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUmZTJPenfYy6LAeYY13DM3LQU3-YSwdLpf9ckCvBsyP2wmgMPP4RpnA7jPT8IpZ9R/exec";
+    const CONSENT_TEXT = "I confirm that I am authorized to submit this business information and grant WeLoco permission to display the submitted details on its public discovery platform. I can request corrections or removal anytime.";
 
     document.getElementById("wlForm").addEventListener("submit", async function(e) {
       e.preventDefault();
@@ -467,20 +467,18 @@
       btn.textContent = "Submitting... ⏳";
 
       const params = new URLSearchParams();
-      params.append("entry.222733957", document.getElementById("bName").value.trim());
-      params.append("entry.300711267", document.getElementById("ownerName").value.trim());
-      params.append("entry.294323196", document.getElementById("phone").value.trim());
-      params.append("entry.1773549691", document.getElementById("category").value);
-      params.append("entry.1161981569", document.getElementById("subcat").value.trim());
-      params.append("entry.1841288074", document.getElementById("hours").value.trim());
-      params.append("entry.1304085612", document.getElementById("address").value.trim());
-      params.append("entry.799029959", document.getElementById("locality").value);
-      if (document.getElementById("consent").checked) {
-        params.append("entry.1043167839", CONSENT_TEXT);
-      }
+      params.append("bName", document.getElementById("bName").value.trim());
+      params.append("ownerName", document.getElementById("ownerName").value.trim());
+      params.append("phone", document.getElementById("phone").value.trim());
+      params.append("category", document.getElementById("category").value);
+      params.append("subcat", document.getElementById("subcat").value.trim());
+      params.append("hours", document.getElementById("hours").value.trim());
+      params.append("address", document.getElementById("address").value.trim());
+      params.append("locality", document.getElementById("locality").value);
+      params.append("consent", document.getElementById("consent").checked ? CONSENT_TEXT : "");
 
       try {
-        await fetch(FORM_ACTION, {
+        await fetch(SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: {
