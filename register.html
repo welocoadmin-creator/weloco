@@ -466,27 +466,30 @@
       btn.disabled = true;
       btn.textContent = "Submitting... ⏳";
 
-      const data = new FormData();
-      data.append("entry.222733957", document.getElementById("bName").value.trim());
-      data.append("entry.300711267", document.getElementById("ownerName").value.trim());
-      data.append("entry.294323196", document.getElementById("phone").value.trim());
-      data.append("entry.1773549691", document.getElementById("category").value);
-      data.append("entry.1161981569", document.getElementById("subcat").value.trim());
-      data.append("entry.1841288074", document.getElementById("hours").value.trim());
-      data.append("entry.1304085612", document.getElementById("address").value.trim());
-      data.append("entry.799029959", document.getElementById("locality").value);
+      const params = new URLSearchParams();
+      params.append("entry.222733957", document.getElementById("bName").value.trim());
+      params.append("entry.300711267", document.getElementById("ownerName").value.trim());
+      params.append("entry.294323196", document.getElementById("phone").value.trim());
+      params.append("entry.1773549691", document.getElementById("category").value);
+      params.append("entry.1161981569", document.getElementById("subcat").value.trim());
+      params.append("entry.1841288074", document.getElementById("hours").value.trim());
+      params.append("entry.1304085612", document.getElementById("address").value.trim());
+      params.append("entry.799029959", document.getElementById("locality").value);
       if (document.getElementById("consent").checked) {
-        data.append("entry.1043167839", CONSENT_TEXT);
+        params.append("entry.1043167839", CONSENT_TEXT);
       }
 
       try {
         await fetch(FORM_ACTION, {
           method: "POST",
           mode: "no-cors",
-          body: data
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: params.toString()
         });
       } catch (err) {
-        // Google Forms opaque response handled cleanly
+        // Opaque response handled cleanly
       }
 
       document.getElementById("formCard").style.display = "none";
