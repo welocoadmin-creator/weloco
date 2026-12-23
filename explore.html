@@ -125,6 +125,7 @@ header{
   background:#fff!important;color:var(--nb-ink)!important;
   border:var(--nb-bd)!important;box-shadow:var(--nb-sh)!important;
   border-radius:18px!important;
+  cursor:pointer;
 }
 .card p,.sbox p{color:#444!important}
 .mp{
@@ -142,13 +143,28 @@ header{
 .ab.dir{background:#4DABF7!important;color:#111!important}
 .ab.pin{background:#FFD43B!important;color:#111!important}
 
+/* Injected Card Photo Banner */
+.wl-card-photo{
+  width:100%;height:155px;object-fit:cover;
+  border:2px solid var(--nb-ink);border-radius:12px;
+  margin-bottom:10px;display:block;background:#f3f3f3;
+}
+.wl-view-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;padding:6px 12px;
+  background:var(--nb-yellow);color:var(--nb-ink);
+  border:2px solid var(--nb-ink);box-shadow:2px 2px 0 var(--nb-ink);
+  border-radius:10px;font-family:'Poppins',sans-serif;
+  font-size:.76rem;font-weight:800;cursor:pointer;
+}
+
 footer{
   background:#fff!important;color:#444!important;
   border-top:var(--nb-bd)!important;font-weight:600!important;
 }
 footer a{color:var(--nb-ink)!important;font-weight:800!important}
 
-/* Sticky Bottom Nav Bar (bn-ic avoids explore.css .ic clash) */
+/* Sticky Bottom Nav Bar */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:950;
   background:#FFFDF7;border-top:var(--nb-bd);
@@ -165,6 +181,62 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
 .bottom-nav a.active .bn-ic{
   background:var(--nb-yellow);border:2px solid var(--nb-ink);
   border-radius:10px;padding:1px 8px;
+}
+
+/* === POPUP MODAL === */
+.wl-modal-bg{
+  position:fixed;inset:0;z-index:1200;
+  background:rgba(17,17,17,0.65);
+  display:none;align-items:flex-end;justify-content:center;
+  padding:12px;
+}
+.wl-modal-bg.open{display:flex}
+@media(min-width:640px){.wl-modal-bg{align-items:center}}
+.wl-modal{
+  width:100%;max-width:520px;max-height:88vh;overflow-y:auto;
+  background:var(--nb-bg);border:var(--nb-bd);box-shadow:6px 6px 0 #111;
+  border-radius:22px;padding:18px;position:relative;
+}
+.wl-m-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  margin-bottom:12px;
+}
+.wl-m-head h2{font-size:1.25rem;line-height:1.2;margin:0}
+.wl-m-close{
+  background:#fff;border:2px solid #111;box-shadow:2px 2px 0 #111;
+  border-radius:10px;width:36px;height:36px;font-size:1.1rem;
+  font-weight:900;cursor:pointer;flex-shrink:0;
+}
+.wl-m-tabs{display:flex;gap:8px;margin-bottom:14px}
+.wl-m-tab{
+  flex:1;padding:8px 6px;border:2px solid #111;border-radius:12px;
+  background:#fff;font-family:'Poppins',sans-serif;font-size:.78rem;
+  font-weight:800;cursor:pointer;
+}
+.wl-m-tab.active{background:var(--nb-yellow);box-shadow:2px 2px 0 #111}
+.wl-m-pane{display:none}
+.wl-m-pane.active{display:block}
+.wl-m-img{
+  width:100%;max-height:320px;object-fit:cover;
+  border:2px solid #111;border-radius:14px;margin-bottom:10px;background:#fff;
+}
+.wl-m-label{
+  font-size:.72rem;font-weight:800;text-transform:uppercase;
+  color:#555;margin:8px 0 4px;
+}
+.wl-m-empty{
+  text-align:center;padding:24px 12px;background:#fff;
+  border:2px dashed #999;border-radius:14px;font-weight:700;color:#666;
+}
+.wl-rev-item{
+  background:#fff;border:2px solid #111;border-radius:12px;
+  padding:10px 12px;margin-bottom:8px;
+}
+.wl-rev-item strong{font-size:.86rem}
+.wl-rev-form input,.wl-rev-form select,.wl-rev-form textarea{
+  width:100%;padding:9px 10px;margin-bottom:8px;
+  border:2px solid #111;border-radius:10px;font-family:'Inter',sans-serif;
+  font-weight:600;background:#fff;
 }
 </style>
 </head>
@@ -295,6 +367,185 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
   <a href="post-plan.html"><span class="bn-ic">➕</span><span>Post</span></a>
 </nav>
 
+<!-- POPUP DETAIL MODAL -->
+<div id="wlModalBg" class="wl-modal-bg" onclick="if(event.target===this) wlCloseModal()">
+  <div class="wl-modal">
+    <div class="wl-m-head">
+      <h2 id="wlMTitle">Business Details</h2>
+      <button type="button" class="wl-m-close" onclick="wlCloseModal()">✕</button>
+    </div>
+    <div class="wl-m-tabs">
+      <button type="button" class="wl-m-tab active" onclick="wlSwitchTab('overview', this)">Overview</button>
+      <button type="button" class="wl-m-tab" onclick="wlSwitchTab('media', this)">Photos &amp; Menu</button>
+      <button type="button" class="wl-m-tab" onclick="wlSwitchTab('reviews', this)">Reviews</button>
+    </div>
+    <div id="wlPaneOverview" class="wl-m-pane active"></div>
+    <div id="wlPaneMedia" class="wl-m-pane"></div>
+    <div id="wlPaneReviews" class="wl-m-pane">
+      <div id="wlRevList"></div>
+      <form class="wl-rev-form" onsubmit="wlSubmitReview(event)">
+        <div class="wl-m-label">Add a Review</div>
+        <input type="text" id="wlRevName" placeholder="Your name" required />
+        <select id="wlRevRating" required>
+          <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+          <option value="4">⭐⭐⭐⭐ (4/5)</option>
+          <option value="3">⭐⭐⭐ (3/5)</option>
+          <option value="2">⭐⭐ (2/5)</option>
+          <option value="1">⭐ (1/5)</option>
+        </select>
+        <textarea id="wlRevComment" rows="2" placeholder="Share your experience…" required></textarea>
+        <button type="submit" class="wl-view-btn" style="width:100%;justify-content:center;padding:10px;">Post Review</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <script src="explore.js?v=1"></script>
+<script>
+// === WeLoco Live Photo, Menu & Modal Bridge ===
+const WL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUmZTJPenfYy6LAeYY13DM3LQU3-YSwdLpf9ckCvBsyP2wmgMPP4RpnA7jPT8IpZ9R/exec";
+const WL_MEDIA_MAP = {}; // key: lowercase business name -> { photoUrl, menuUrl }
+let WL_ACTIVE_BIZ = "";
+
+// Fetch photos/menu from Apps Script (public endpoint: action=media)
+async function wlLoadMedia() {
+  try {
+    const res = await fetch(`${WL_SCRIPT_URL}?public=1`);
+    const json = await res.json();
+    if (json && json.businesses) {
+      json.businesses.forEach(b => {
+        if (b.bName) {
+          WL_MEDIA_MAP[b.bName.trim().toLowerCase()] = {
+            photoUrl: b.photoUrl || "",
+            menuUrl: b.menuUrl || ""
+          };
+        }
+      });
+      wlEnhanceCards();
+    }
+  } catch (e) {
+    console.warn("Media fetch skipped:", e);
+  }
+}
+
+function wlEnhanceCards() {
+  document.querySelectorAll("#cards .card").forEach(card => {
+    if (card.dataset.wlEnhanced) return;
+    card.dataset.wlEnhanced = "1";
+    const titleEl = card.querySelector("h3, .bn, strong");
+    const bName = titleEl ? titleEl.textContent.trim() : "";
+    const media = WL_MEDIA_MAP[bName.toLowerCase()] || {};
+
+    if (media.photoUrl) {
+      const img = document.createElement("img");
+      img.src = media.photoUrl;
+      img.alt = bName;
+      img.className = "wl-card-photo";
+      img.loading = "lazy";
+      card.insertBefore(img, card.firstChild);
+    }
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "wl-view-btn";
+    btn.textContent = (media.photoUrl || media.menuUrl) ? "📸 Photos, Menu & Reviews" : "⭐ View Details & Reviews";
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      wlOpenModal(card, bName, media);
+    });
+    card.appendChild(btn);
+
+    card.addEventListener("click", (ev) => {
+      if (ev.target.closest("a, button")) return;
+      wlOpenModal(card, bName, media);
+    });
+  });
+}
+
+function wlOpenModal(card, bName, media) {
+  WL_ACTIVE_BIZ = bName || "Business";
+  document.getElementById("wlMTitle").textContent = WL_ACTIVE_BIZ;
+
+  // Overview pane: clone card text/actions cleanly
+  const ov = document.getElementById("wlPaneOverview");
+  ov.innerHTML = "";
+  const clone = card.cloneNode(true);
+  clone.querySelectorAll(".wl-view-btn, .wl-card-photo").forEach(el => el.remove());
+  clone.style.cssText = "border:none;box-shadow:none;padding:0;background:transparent;cursor:default;";
+  ov.appendChild(clone);
+
+  // Media pane
+  const mp = document.getElementById("wlPaneMedia");
+  let mediaHtml = "";
+  if (media.photoUrl) {
+    mediaHtml += `<div class="wl-m-label">Shop Photo</div><img src="${media.photoUrl}" class="wl-m-img" alt="Shop photo"/>`;
+  }
+  if (media.menuUrl) {
+    mediaHtml += `<div class="wl-m-label">Menu Card</div><img src="${media.menuUrl}" class="wl-m-img" alt="Menu card"/>`;
+  }
+  if (!mediaHtml) {
+    mediaHtml = `<div class="wl-m-empty">No photos or menu uploaded yet.</div>`;
+  }
+  mp.innerHTML = mediaHtml;
+
+  // Reviews pane (localStorage until backend Reviews tab is connected)
+  wlRenderReviews();
+
+  // Reset to Overview tab
+  wlSwitchTab("overview", document.querySelector(".wl-m-tab"));
+  document.getElementById("wlModalBg").classList.add("open");
+}
+
+function wlCloseModal() {
+  document.getElementById("wlModalBg").classList.remove("open");
+}
+
+function wlSwitchTab(tab, btn) {
+  document.querySelectorAll(".wl-m-tab").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".wl-m-pane").forEach(p => p.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const id = tab === "overview" ? "wlPaneOverview" : (tab === "media" ? "wlPaneMedia" : "wlPaneReviews");
+  document.getElementById(id).classList.add("active");
+}
+
+function wlGetReviews() {
+  try { return JSON.parse(localStorage.getItem("wl_revs_" + WL_ACTIVE_BIZ.toLowerCase()) || "[]"); }
+  catch (e) { return []; }
+}
+
+function wlRenderReviews() {
+  const list = document.getElementById("wlRevList");
+  const revs = wlGetReviews();
+  if (!revs.length) {
+    list.innerHTML = `<div class="wl-m-empty" style="margin-bottom:10px;">No reviews yet. Be the first!</div>`;
+    return;
+  }
+  list.innerHTML = revs.map(r => `
+    <div class="wl-rev-item">
+      <strong>${r.name}</strong> • ${"⭐".repeat(Number(r.rating))}<br/>
+      <span style="font-size:.82rem;color:#333;">${r.comment}</span>
+    </div>`).join("");
+}
+
+function wlSubmitReview(e) {
+  e.preventDefault();
+  const name = document.getElementById("wlRevName").value.trim();
+  const rating = document.getElementById("wlRevRating").value;
+  const comment = document.getElementById("wlRevComment").value.trim();
+  if (!name || !comment) return;
+  const revs = wlGetReviews();
+  revs.unshift({ name, rating, comment, date: new Date().toLocaleDateString() });
+  localStorage.setItem("wl_revs_" + WL_ACTIVE_BIZ.toLowerCase(), JSON.stringify(revs));
+  e.target.reset();
+  wlRenderReviews();
+}
+
+// Observe cards rendered by explore.js
+const wlObserver = new MutationObserver(() => wlEnhanceCards());
+const wlCardsEl = document.getElementById("cards");
+if (wlCardsEl) wlObserver.observe(wlCardsEl, { childList: true, subtree: true });
+wlLoadMedia();
+</script>
 </body>
 </html>
+    
