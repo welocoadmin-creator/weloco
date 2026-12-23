@@ -59,7 +59,7 @@ header{
 .wl-nav-wrap{display:flex;justify-content:center;padding:14px 16px 6px;background:var(--nb-bg)}
 .wl-nav{
   display:inline-flex;background:#fff;
-  border:var(--nb-bd);box-shadow:var(--sh-sm, var(--nb-sh-sm));
+  border:var(--nb-bd);box-shadow:var(--nb-sh-sm);
   border-radius:999px;padding:4px;gap:4px;
 }
 .wl-nav a{
@@ -133,7 +133,7 @@ header{
   border-radius:18px!important;
 }
 
-/* Action Buttons (Call, WhatsApp, Directions, Map) */
+/* Action Buttons */
 .ab{
   background:#fff!important;color:#111!important;
   border:2px solid #111!important;box-shadow:2px 2px 0 #111!important;
@@ -143,7 +143,7 @@ header{
 .ab.dir{background:#4DABF7!important;color:#111!important}
 .ab.pin{background:#FFD43B!important;color:#111!important}
 
-/* Injected Card Photo Banner */
+/* Card Photo Banner */
 .wl-card-photo{
   width:100%;height:155px;object-fit:cover;
   border:2px solid var(--nb-ink);border-radius:12px;
@@ -164,7 +164,7 @@ footer{
 }
 footer a{color:var(--nb-ink)!important;font-weight:800!important}
 
-/* Sticky Bottom Nav Bar */
+/* Bottom Nav */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;z-index:950;
   background:#FFFDF7;border-top:var(--nb-bd);
@@ -183,7 +183,7 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
   border-radius:10px;padding:1px 8px;
 }
 
-/* === POPUP MODAL === */
+/* POPUP MODAL */
 .wl-modal-bg{
   position:fixed;inset:0;z-index:1200;
   background:rgba(17,17,17,0.65);
@@ -402,12 +402,11 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
 
 <script src="explore.js?v=1"></script>
 <script>
-// === WeLoco Live Photo, Menu & Modal Bridge ===
+// === WeLoco Hang-Free Photo, Menu & Modal Bridge ===
 const WL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUmZTJPenfYy6LAeYY13DM3LQU3-YSwdLpf9ckCvBsyP2wmgMPP4RpnA7jPT8IpZ9R/exec";
-const WL_MEDIA_MAP = {}; // key: lowercase business name -> { rawName, photoUrl, menuUrl }
+const WL_MEDIA_MAP = {};
 let WL_ACTIVE_BIZ = "";
 
-// Fetch photos/menu from Apps Script (public endpoint: ?public=1)
 async function wlLoadMedia() {
   try {
     const res = await fetch(`${WL_SCRIPT_URL}?public=1`);
@@ -446,25 +445,7 @@ function wlEnhanceCards() {
     const bName = wlGetBizName(card);
     const media = WL_MEDIA_MAP[(bName || "").toLowerCase()] || {};
 
-    if (card.dataset.wlEnhanced) {
-      if (media.photoUrl && !card.querySelector(".wl-card-photo")) {
-        const img = document.createElement("img");
-        img.src = media.photoUrl;
-        img.alt = bName;
-        img.className = "wl-card-photo";
-        img.loading = "lazy";
-        card.insertBefore(img, card.firstChild);
-      }
-      const existingBtn = card.querySelector(".wl-view-btn");
-      if (existingBtn && (media.photoUrl || media.menuUrl)) {
-        existingBtn.textContent = "📸 Photos, Menu & Reviews";
-      }
-      return;
-    }
-
-    card.dataset.wlEnhanced = "1";
-
-    if (media.photoUrl) {
+    if (media.photoUrl && !card.querySelector(".wl-card-photo")) {
       const img = document.createElement("img");
       img.src = media.photoUrl;
       img.alt = bName;
@@ -473,29 +454,36 @@ function wlEnhanceCards() {
       card.insertBefore(img, card.firstChild);
     }
 
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "wl-view-btn";
-    btn.textContent = (media.photoUrl || media.menuUrl) ? "📸 Photos, Menu & Reviews" : "⭐ View Details & Reviews";
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      wlOpenModal(card, wlGetBizName(card) || "Business", WL_MEDIA_MAP[(wlGetBizName(card) || "").toLowerCase()] || {});
-    });
-    card.appendChild(btn);
-
-    card.addEventListener("click", (ev) => {
-      if (ev.target.closest("a, button")) return;
-      const name = wlGetBizName(card) || "Business";
-      wlOpenModal(card, name, WL_MEDIA_MAP[name.toLowerCase()] || {});
-    });
+    let btn = card.querySelector(".wl-view-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "wl-view-btn";
+      card.appendChild(btn);
+    }
+    btn.textContent = (media.photoUrl || media.menuUrl)
+      ? "📸 Photos, Menu & Reviews"
+      : "⭐ View Details & Reviews";
   });
 }
+
+// Single safe global click handler (no duplicate listeners, no freeze)
+document.addEventListener("click", (ev) => {
+  const card = ev.target.closest("#cards .card");
+  if (!card) return;
+  if (ev.target.closest("a")) return;
+  const isViewBtn = ev.target.closest(".wl-view-btn");
+  if (ev.target.closest("button") && !isViewBtn) return;
+
+  const bName = wlGetBizName(card) || "Business";
+  const media = WL_MEDIA_MAP[bName.toLowerCase()] || {};
+  wlOpenModal(card, bName, media);
+});
 
 function wlOpenModal(card, bName, media) {
   WL_ACTIVE_BIZ = bName || "Business";
   document.getElementById("wlMTitle").textContent = WL_ACTIVE_BIZ;
 
-  // Overview pane
   const ov = document.getElementById("wlPaneOverview");
   ov.innerHTML = "";
   const clone = card.cloneNode(true);
@@ -503,7 +491,6 @@ function wlOpenModal(card, bName, media) {
   clone.style.cssText = "border:none;box-shadow:none;padding:0;background:transparent;cursor:default;";
   ov.appendChild(clone);
 
-  // Media pane
   const mp = document.getElementById("wlPaneMedia");
   let mediaHtml = "";
   if (media.photoUrl) {
@@ -517,10 +504,7 @@ function wlOpenModal(card, bName, media) {
   }
   mp.innerHTML = mediaHtml;
 
-  // Reviews pane
   wlRenderReviews();
-
-  // Reset to Overview tab
   wlSwitchTab("overview", document.querySelector(".wl-m-tab"));
   document.getElementById("wlModalBg").classList.add("open");
 }
@@ -569,11 +553,10 @@ function wlSubmitReview(e) {
   wlRenderReviews();
 }
 
-// Observe cards rendered by explore.js
-const wlObserver = new MutationObserver(() => wlEnhanceCards());
-const wlCardsEl = document.getElementById("cards");
-if (wlCardsEl) wlObserver.observe(wlCardsEl, { childList: true, subtree: true });
+// Run safely without MutationObserver loop
 wlLoadMedia();
+setTimeout(wlEnhanceCards, 1500);
+setTimeout(wlEnhanceCards, 3500);
 </script>
 </body>
 </html>
