@@ -238,6 +238,21 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
   border:2px solid #111;border-radius:10px;font-family:'Inter',sans-serif;
   font-weight:600;background:#fff;
 }
+  
+/* Photo aa jaye toh purana FR placeholder box hide kar do */
+.card:has(.wl-card-photo) .thumb,
+.card:has(.wl-card-photo) .av,
+.card:has(.wl-card-photo) > div:first-of-type:not(.wl-card-photo):not(.body) {
+  display:none !important;
+}
+
+/* Photos, Menu & Reviews button ko clean spacing */
+.wl-view-btn{
+  width:calc(100% - 24px);
+  justify-content:center;
+  margin:10px 12px 14px !important;
+  padding:9px 12px !important;
+}
 </style>
 </head>
 <body>
