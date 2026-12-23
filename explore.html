@@ -404,10 +404,10 @@ footer a{color:var(--nb-ink)!important;font-weight:800!important}
 <script>
 // === WeLoco Live Photo, Menu & Modal Bridge ===
 const WL_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUmZTJPenfYy6LAeYY13DM3LQU3-YSwdLpf9ckCvBsyP2wmgMPP4RpnA7jPT8IpZ9R/exec";
-const WL_MEDIA_MAP = {}; // key: lowercase business name -> { photoUrl, menuUrl }
+const WL_MEDIA_MAP = {}; // key: lowercase business name -> { rawName, photoUrl, menuUrl }
 let WL_ACTIVE_BIZ = "";
 
-// Fetch photos/menu from Apps Script (public endpoint: action=media)
+// Fetch photos/menu from Apps Script (public endpoint: ?public=1)
 async function wlLoadMedia() {
   try {
     const res = await fetch(`${WL_SCRIPT_URL}?public=1`);
@@ -416,6 +416,7 @@ async function wlLoadMedia() {
       json.businesses.forEach(b => {
         if (b.bName) {
           WL_MEDIA_MAP[b.bName.trim().toLowerCase()] = {
+            rawName: b.bName.trim(),
             photoUrl: b.photoUrl || "",
             menuUrl: b.menuUrl || ""
           };
@@ -428,13 +429,40 @@ async function wlLoadMedia() {
   }
 }
 
+function wlGetBizName(card) {
+  const el = card.querySelector("h2, h3, h4, .bn, .name, .title, strong");
+  if (el && el.textContent.trim().length > 2) return el.textContent.trim();
+  const fullText = card.textContent.toLowerCase();
+  for (const key of Object.keys(WL_MEDIA_MAP)) {
+    if (key && fullText.includes(key)) {
+      return WL_MEDIA_MAP[key].rawName || key;
+    }
+  }
+  return "";
+}
+
 function wlEnhanceCards() {
   document.querySelectorAll("#cards .card").forEach(card => {
-    if (card.dataset.wlEnhanced) return;
+    const bName = wlGetBizName(card);
+    const media = WL_MEDIA_MAP[(bName || "").toLowerCase()] || {};
+
+    if (card.dataset.wlEnhanced) {
+      if (media.photoUrl && !card.querySelector(".wl-card-photo")) {
+        const img = document.createElement("img");
+        img.src = media.photoUrl;
+        img.alt = bName;
+        img.className = "wl-card-photo";
+        img.loading = "lazy";
+        card.insertBefore(img, card.firstChild);
+      }
+      const existingBtn = card.querySelector(".wl-view-btn");
+      if (existingBtn && (media.photoUrl || media.menuUrl)) {
+        existingBtn.textContent = "📸 Photos, Menu & Reviews";
+      }
+      return;
+    }
+
     card.dataset.wlEnhanced = "1";
-    const titleEl = card.querySelector("h3, .bn, strong");
-    const bName = titleEl ? titleEl.textContent.trim() : "";
-    const media = WL_MEDIA_MAP[bName.toLowerCase()] || {};
 
     if (media.photoUrl) {
       const img = document.createElement("img");
@@ -451,13 +479,14 @@ function wlEnhanceCards() {
     btn.textContent = (media.photoUrl || media.menuUrl) ? "📸 Photos, Menu & Reviews" : "⭐ View Details & Reviews";
     btn.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      wlOpenModal(card, bName, media);
+      wlOpenModal(card, wlGetBizName(card) || "Business", WL_MEDIA_MAP[(wlGetBizName(card) || "").toLowerCase()] || {});
     });
     card.appendChild(btn);
 
     card.addEventListener("click", (ev) => {
       if (ev.target.closest("a, button")) return;
-      wlOpenModal(card, bName, media);
+      const name = wlGetBizName(card) || "Business";
+      wlOpenModal(card, name, WL_MEDIA_MAP[name.toLowerCase()] || {});
     });
   });
 }
@@ -466,7 +495,7 @@ function wlOpenModal(card, bName, media) {
   WL_ACTIVE_BIZ = bName || "Business";
   document.getElementById("wlMTitle").textContent = WL_ACTIVE_BIZ;
 
-  // Overview pane: clone card text/actions cleanly
+  // Overview pane
   const ov = document.getElementById("wlPaneOverview");
   ov.innerHTML = "";
   const clone = card.cloneNode(true);
@@ -488,7 +517,7 @@ function wlOpenModal(card, bName, media) {
   }
   mp.innerHTML = mediaHtml;
 
-  // Reviews pane (localStorage until backend Reviews tab is connected)
+  // Reviews pane
   wlRenderReviews();
 
   // Reset to Overview tab
@@ -548,4 +577,3 @@ wlLoadMedia();
 </script>
 </body>
 </html>
-    
