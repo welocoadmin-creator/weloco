@@ -11,19 +11,19 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://res.cloudinary.com/h3ykf5cl/image/upload/w_192,h_192,c_pad,b_white/v1797565230/1797564952095.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/h3ykf5cl/image/upload/w_512,h_512,c_pad,b_white/v1797565230/1797564952095.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://res.cloudinary.com/h3ykf5cl/image/upload/w_512,h_512,c_pad,b_white/v1797565230/1797564952095.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
